@@ -1,0 +1,382 @@
+{
+  "_catatan": "Sumber: Tabel 1-6 proposal. mb=cf_pakar dan md=0 sementara sampai pakar memberi MB/MD asli. Kolom penyebab/deskripsi/solusi diisi pakar.",
+  "penyakit": [
+    {
+      "kode": "P1",
+      "nama": "Bercak Ungu",
+      "nama_ilmiah": "Alternaria porri",
+      "penyebab": null,
+      "deskripsi": null,
+      "solusi": null
+    },
+    {
+      "kode": "P2",
+      "nama": "Embun Buluk",
+      "nama_ilmiah": "Peronospora destructor",
+      "penyebab": null,
+      "deskripsi": null,
+      "solusi": null
+    },
+    {
+      "kode": "P3",
+      "nama": "Antraknosa",
+      "nama_ilmiah": "Colletotrichum gloeosporioides",
+      "penyebab": null,
+      "deskripsi": null,
+      "solusi": null
+    },
+    {
+      "kode": "P4",
+      "nama": "Mati Pucuk",
+      "nama_ilmiah": null,
+      "penyebab": null,
+      "deskripsi": null,
+      "solusi": null
+    },
+    {
+      "kode": "P5",
+      "nama": "Moler / Layu Fusarium",
+      "nama_ilmiah": "Fusarium oxysporum",
+      "penyebab": null,
+      "deskripsi": null,
+      "solusi": null
+    },
+    {
+      "kode": "P6",
+      "nama": "Bercak Daun",
+      "nama_ilmiah": "Cercospora duddiae",
+      "penyebab": null,
+      "deskripsi": null,
+      "solusi": null
+    }
+  ],
+  "gejala": [
+    {
+      "kode": "G1",
+      "nama": "Bintik-bintik putih",
+      "pertanyaan": "Apakah pada daun terdapat bintik-bintik kecil berwarna putih?"
+    },
+    {
+      "kode": "G2",
+      "nama": "Bercak daun berwarna putih atau kelabu",
+      "pertanyaan": "Apakah daun memiliki bercak berwarna putih atau kelabu (abu-abu)?"
+    },
+    {
+      "kode": "G3",
+      "nama": "Bercak daun berwarna ungu",
+      "pertanyaan": "Apakah daun memiliki bercak berwarna ungu?"
+    },
+    {
+      "kode": "G4",
+      "nama": "Bercak hijau",
+      "pertanyaan": "Apakah daun memiliki bercak berwarna hijau?"
+    },
+    {
+      "kode": "G5",
+      "nama": "Bercak merah keunguan",
+      "pertanyaan": "Apakah daun memiliki bercak berwarna merah keunguan?"
+    },
+    {
+      "kode": "G6",
+      "nama": "Bercak daun berwarna coklat",
+      "pertanyaan": "Apakah daun memiliki bercak berwarna coklat?"
+    },
+    {
+      "kode": "G7",
+      "nama": "Bercak daun berwarna putih",
+      "pertanyaan": "Apakah daun memiliki bercak berwarna putih?"
+    },
+    {
+      "kode": "G8",
+      "nama": "Bercak daun putih kekuningan",
+      "pertanyaan": "Apakah daun memiliki bercak berwarna putih kekuningan?"
+    },
+    {
+      "kode": "G9",
+      "nama": "Daun menguning",
+      "pertanyaan": "Apakah daun tampak menguning?"
+    },
+    {
+      "kode": "G10",
+      "nama": "Layu",
+      "pertanyaan": "Apakah daun atau tanaman tampak layu?"
+    },
+    {
+      "kode": "G11",
+      "nama": "Daun coklat/putih",
+      "pertanyaan": "Apakah daun (bukan hanya bercak) berubah menjadi coklat atau putih?"
+    },
+    {
+      "kode": "G12",
+      "nama": "Daun belang hijau pucat/kuning",
+      "pertanyaan": "Apakah daun belang-belang berwarna hijau pucat atau kuning?"
+    },
+    {
+      "kode": "G13",
+      "nama": "Daun kering",
+      "pertanyaan": "Apakah daun tampak kering?"
+    }
+  ],
+  "nilai_cf": {
+    "G1": {
+      "P1": 0.4,
+      "P6": 0.6
+    },
+    "G2": {
+      "P1": 0.2,
+      "P2": 0.8
+    },
+    "G3": {
+      "P1": 0.8,
+      "P2": 0.2
+    },
+    "G4": {
+      "P1": 0.2,
+      "P2": 0.2,
+      "P3": 0.2
+    },
+    "G5": {
+      "P1": 0.6,
+      "P2": 0.2
+    },
+    "G6": {
+      "P3": 0.8,
+      "P6": 0.6
+    },
+    "G7": {
+      "P1": 0.2,
+      "P3": 0.2
+    },
+    "G8": {
+      "P3": 0.6,
+      "P6": 0.8
+    },
+    "G9": {
+      "P1": 0.2,
+      "P2": 0.6,
+      "P5": 0.2
+    },
+    "G10": {
+      "P2": 0.2,
+      "P3": 0.2,
+      "P4": 0.4,
+      "P5": 0.2
+    },
+    "G11": {
+      "P3": 0.2,
+      "P4": 0.2
+    },
+    "G12": {
+      "P2": 0.8,
+      "P3": 0.4,
+      "P6": 0.2
+    },
+    "G13": {
+      "P1": 0.6,
+      "P2": 0.2,
+      "P4": 0.2
+    }
+  },
+  "rules": [
+    {
+      "kode": "R1",
+      "if": [
+        "G3",
+        "G1"
+      ],
+      "then": "P1"
+    },
+    {
+      "kode": "R2",
+      "if": [
+        "G3",
+        "G13"
+      ],
+      "then": "P1"
+    },
+    {
+      "kode": "R3",
+      "if": [
+        "G3",
+        "G5"
+      ],
+      "then": "P1"
+    },
+    {
+      "kode": "R4",
+      "if": [
+        "G3",
+        "G2"
+      ],
+      "then": "P1"
+    },
+    {
+      "kode": "R5",
+      "if": [
+        "G3",
+        "G4"
+      ],
+      "then": "P1"
+    },
+    {
+      "kode": "R6",
+      "if": [
+        "G3",
+        "G7"
+      ],
+      "then": "P1"
+    },
+    {
+      "kode": "R7",
+      "if": [
+        "G3",
+        "G2"
+      ],
+      "then": "P2"
+    },
+    {
+      "kode": "R8",
+      "if": [
+        "G3",
+        "G12"
+      ],
+      "then": "P2"
+    },
+    {
+      "kode": "R9",
+      "if": [
+        "G3",
+        "G9"
+      ],
+      "then": "P2"
+    },
+    {
+      "kode": "R10",
+      "if": [
+        "G3",
+        "G4"
+      ],
+      "then": "P2"
+    },
+    {
+      "kode": "R11",
+      "if": [
+        "G3",
+        "G5"
+      ],
+      "then": "P2"
+    },
+    {
+      "kode": "R12",
+      "if": [
+        "G3",
+        "G10"
+      ],
+      "then": "P2"
+    },
+    {
+      "kode": "R13",
+      "if": [
+        "G3",
+        "G13"
+      ],
+      "then": "P2"
+    },
+    {
+      "kode": "R14",
+      "if": [
+        "G6",
+        "G7"
+      ],
+      "then": "P3"
+    },
+    {
+      "kode": "R15",
+      "if": [
+        "G6",
+        "G12"
+      ],
+      "then": "P3"
+    },
+    {
+      "kode": "R16",
+      "if": [
+        "G6",
+        "G4"
+      ],
+      "then": "P3"
+    },
+    {
+      "kode": "R17",
+      "if": [
+        "G6",
+        "G8"
+      ],
+      "then": "P3"
+    },
+    {
+      "kode": "R18",
+      "if": [
+        "G6",
+        "G10"
+      ],
+      "then": "P3"
+    },
+    {
+      "kode": "R19",
+      "if": [
+        "G6",
+        "G11"
+      ],
+      "then": "P3"
+    },
+    {
+      "kode": "R20",
+      "if": [
+        "G10",
+        "G11"
+      ],
+      "then": "P4"
+    },
+    {
+      "kode": "R21",
+      "if": [
+        "G10",
+        "G13"
+      ],
+      "then": "P4"
+    },
+    {
+      "kode": "R22",
+      "if": [
+        "G9",
+        "G10"
+      ],
+      "then": "P5"
+    },
+    {
+      "kode": "R23",
+      "if": [
+        "G6",
+        "G8"
+      ],
+      "then": "P6"
+    },
+    {
+      "kode": "R24",
+      "if": [
+        "G6",
+        "G1"
+      ],
+      "then": "P6"
+    },
+    {
+      "kode": "R25",
+      "if": [
+        "G6",
+        "G12"
+      ],
+      "then": "P6"
+    }
+  ]
+}

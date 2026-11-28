@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use App\Models\Concerns\UrutKode;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Gejala extends Model
+{
+    use UrutKode;
+
+    protected $table = 'gejala';
+
+    protected $fillable = ['kode', 'nama', 'pertanyaan'];
+
+    public function aturan(): BelongsToMany
+    {
+        return $this->belongsToMany(Aturan::class, 'detail_aturan', 'gejala_id', 'aturan_id');
+    }
+
+    public function nilaiCf(): HasMany
+    {
+        return $this->hasMany(NilaiCf::class, 'gejala_id');
+    }
+}

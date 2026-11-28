@@ -1,0 +1,3051 @@
+{
+  "meta": {
+    "document": "Dokumentasi Sistem Pakar Diagnosis Penyakit Tanaman Bawang Merah",
+    "version": "1.1.0",
+    "language": "id",
+    "generated_on": "2026-11-23",
+    "source": "PROPOSAL_NAYLA_FIXXXXX.pdf (Bab I-III, Gambar 1-18, Tabel 1-7)",
+    "how_to_use": [
+      "Bagian knowledge_base adalah sumber data untuk seeder (penyakit, gejala, nilai CF, rule).",
+      "Bagian design_system dan pages adalah acuan membuat Blade view dan CSS.",
+      "Bagian database adalah acuan membuat migration dan model.",
+      "Bagian business_logic adalah acuan membuat ForwardChainingService, CertaintyFactorService, DiagnosisService.",
+      "Bagian testing adalah acuan membuat PHPUnit dan tabel Black Box Testing untuk Bab IV.",
+      "Bagian question_bank, forms, page_events, view_models, microcopy dipakai untuk membuat form dan teks antarmuka; research_instruments untuk Bab III."
+    ],
+    "legend": {
+      "wireframe": "Halaman/komponen ada di gambar proposal.",
+      "derived": "Tidak ada di proposal, ditambahkan agar sistem utuh. Tinjau dulu sebelum dipakai.",
+      "pakar_todo": "Isi harus datang dari pakar/penyuluh, tidak dikarang."
+    }
+  },
+  "project": {
+    "title": "Penerapan Metode Certainty Factor pada Sistem Pakar Diagnosis Penyakit Tanaman Bawang Merah Berbasis Web di Desa Siambo Kabupaten Enrekang",
+    "author": "Nayla Ananda (130 2023 0112)",
+    "institution": "Program Studi Teknik Informatika, Fakultas Ilmu Komputer, Universitas Muslim Indonesia",
+    "summary": "Website sistem pakar untuk membantu petani mengidentifikasi penyakit bawang merah dari gejala pada daun, lengkap dengan persentase keyakinan dan rekomendasi penanganan.",
+    "type": "web_application",
+    "approach": "rule_based_expert_system (bukan machine learning, tidak ada training model)",
+    "methods": {
+      "inference": "Forward Chaining",
+      "uncertainty": "Certainty Factor",
+      "rule_reduction": "Redundant Rule Elimination (Subset Rule): 87 rule awal menjadi 25 rule",
+      "development_model": "Waterfall",
+      "research_method": "Research and Development (R&D)"
+    },
+    "scope": {
+      "in": [
+        "Penyakit dengan gejala pada bagian daun",
+        "6 penyakit, 13 gejala, 25 rule",
+        "Dua aktor: Admin (pakar) dan Pengguna (petani)",
+        "Output: penyakit, persentase keyakinan, penyakit lain yang mungkin, rekomendasi penanganan",
+        "Pengujian: Black Box dan akurasi terhadap diagnosis pakar"
+      ],
+      "out": [
+        "Penyakit batang, umbi, akar",
+        "Deteksi dari foto (CNN/AI visual)",
+        "Aplikasi mobile native",
+        "Menggantikan keputusan pakar (hanya identifikasi awal)"
+      ]
+    },
+    "actors": [
+      {
+        "id": "admin",
+        "name": "Admin (pakar/penyuluh)",
+        "auth": "login username + password",
+        "can": [
+          "Login/logout",
+          "Kelola penyakit",
+          "Kelola gejala",
+          "Kelola aturan",
+          "Kelola nilai CF"
+        ]
+      },
+      {
+        "id": "user",
+        "name": "Pengguna (petani/masyarakat)",
+        "auth": "tanpa login",
+        "can": [
+          "Lihat info penyakit",
+          "Konsultasi",
+          "Lihat hasil diagnosis dan solusi"
+        ]
+      }
+    ]
+  },
+  "tech_stack": {
+    "backend": {
+      "language": "PHP 8.2+",
+      "framework": "Laravel (versi LTS terbaru)",
+      "orm": "Eloquent"
+    },
+    "frontend": {
+      "templating": "Laravel Blade",
+      "markup": "HTML5",
+      "style": "CSS (custom, sesuai design_system) atau Tailwind",
+      "script": "JavaScript vanilla (opsional Alpine.js)"
+    },
+    "database": "MySQL 8 / MariaDB",
+    "auth": "Session auth Laravel untuk admin (tanpa registrasi publik)",
+    "dev_tools": [
+      "XAMPP",
+      "Visual Studio Code",
+      "Composer",
+      "Git"
+    ],
+    "testing": [
+      "PHPUnit (Unit + Feature)",
+      "Black Box Testing manual"
+    ],
+    "hardware_min": "RAM 8 GB, Intel Core i5 atau setara"
+  },
+  "architecture": {
+    "style": "Monolith berlapis, pola MVC, client-server",
+    "expert_system_components": {
+      "knowledge_base": "Tabel MySQL: penyakit, gejala, aturan, detail_aturan, nilai_cf",
+      "inference_engine": "ForwardChainingService + CertaintyFactorService + DiagnosisService",
+      "user_interface": "Blade views responsif"
+    },
+    "layers": [
+      {
+        "layer": "Routes + Middleware",
+        "role": "Memisahkan rute publik dan grup /admin (middleware auth + EnsureIsAdmin)"
+      },
+      {
+        "layer": "Controller",
+        "role": "Menerima request, validasi lewat FormRequest, memanggil service, mengembalikan view"
+      },
+      {
+        "layer": "Service",
+        "role": "Logika diagnosis, tanpa akses HTTP"
+      },
+      {
+        "layer": "Model (Eloquent)",
+        "role": "Akses data basis pengetahuan dan riwayat"
+      },
+      {
+        "layer": "Database (MySQL)",
+        "role": "Penyimpanan"
+      }
+    ],
+    "folder_structure": [
+      "app/Http/Controllers/{BerandaController,InfoPenyakitController,KonsultasiController}.php",
+      "app/Http/Controllers/Admin/{AuthController,DashboardController,PenyakitController,GejalaController,AturanController,NilaiCfController}.php",
+      "app/Http/Middleware/EnsureIsAdmin.php",
+      "app/Http/Requests/{KonsultasiRequest,PenyakitRequest,GejalaRequest,AturanRequest,NilaiCfRequest}.php",
+      "app/Models/{User,Penyakit,Gejala,Aturan,DetailAturan,NilaiCf,Konsultasi,DetailKonsultasi,HasilDiagnosis}.php",
+      "app/Services/{ForwardChainingService,CertaintyFactorService,DiagnosisService}.php",
+      "config/diagnosa.php",
+      "database/migrations/*",
+      "database/seeders/{DatabaseSeeder,AdminSeeder,PenyakitSeeder,GejalaSeeder,AturanSeeder,NilaiCfSeeder}.php",
+      "resources/views/layouts/{publik,admin}.blade.php",
+      "resources/views/{beranda,info-penyakit}.blade.php",
+      "resources/views/konsultasi/{form,hasil}.blade.php",
+      "resources/views/admin/auth/login.blade.php",
+      "resources/views/admin/dashboard.blade.php",
+      "resources/views/admin/{penyakit,gejala,aturan,nilai-cf}/{index,create,edit}.blade.php",
+      "resources/views/components/*",
+      "routes/web.php",
+      "tests/Unit/{CertaintyFactorServiceTest,ForwardChainingServiceTest}.php",
+      "tests/Feature/{KonsultasiTest,AdminCrudTest}.php"
+    ],
+    "config_diagnosa_php": {
+      "confidence_levels": "lihat knowledge_base.confidence_scale",
+      "min_symptoms": 2,
+      "decimal_places_percent": 1
+    }
+  },
+  "design_system": {
+    "note": "Diturunkan dari wireframe Gambar 9-18: gaya wireframe abu-abu, kartu putih bergaris hitam tebal, sudut membulat, ikon garis (outline). Nilai hex adalah estimasi visual dari gambar, sesuaikan jika ada brand lain.",
+    "style_keywords": [
+      "wireframe",
+      "flat",
+      "monokrom abu-abu",
+      "garis hitam tebal",
+      "sudut membulat",
+      "ikon outline",
+      "tanpa bayangan"
+    ],
+    "colors": {
+      "page_public_bg": "#D9D9D9",
+      "page_admin_bg": "#FFFFFF",
+      "header_bg": "#D9D9D9",
+      "sidebar_bg": "#D9D9D9",
+      "surface": "#FFFFFF",
+      "surface_muted": "#D9D9D9",
+      "border": "#000000",
+      "text_primary": "#000000",
+      "text_secondary": "#4D4D4D",
+      "table_header_bg": "#666666",
+      "table_header_text": "#FFFFFF",
+      "table_row_public_bg": "#D9D9D9",
+      "table_row_admin_bg": "#FFFFFF",
+      "menu_active_bg": "#666666",
+      "menu_active_text": "#FFFFFF",
+      "panel_dark_bg": "#666666",
+      "panel_dark_text": "#FFFFFF",
+      "button_primary_bg": "#1A1A1A",
+      "button_primary_text": "#FFFFFF",
+      "progress_track": "#8C8C8C",
+      "progress_fill": "#000000",
+      "input_bg": "#B3B3B3",
+      "input_placeholder": "#1A1A1A",
+      "feedback_additions_derived": {
+        "error": "#B00020",
+        "success": "#1B6E3C",
+        "warning": "#8A5A00"
+      }
+    },
+    "typography": {
+      "font_family": "'Kumbh Sans', 'Segoe UI', system-ui, sans-serif",
+      "note": "Font di wireframe berupa sans geometris membulat; Kumbh Sans (Google Fonts) paling mendekati. Ganti bila perlu.",
+      "scale_px": {
+        "hero_title": 32,
+        "page_title": 22,
+        "card_title": 16,
+        "body": 14,
+        "table": 12,
+        "caption": 11
+      },
+      "weights": {
+        "regular": 400,
+        "bold": 700
+      },
+      "case": "Judul halaman Title Case; teks login memakai HURUF KAPITAL sesuai wireframe"
+    },
+    "shape": {
+      "radius_px": {
+        "card": 12,
+        "button": 8,
+        "input": 8,
+        "badge": 8,
+        "login_card": 32,
+        "progress": 999,
+        "table": 8
+      },
+      "border_px": {
+        "card": 2,
+        "login_card": 3,
+        "table_cell": 1,
+        "button_outline": 2,
+        "badge": 2
+      },
+      "shadow": "none",
+      "spacing_px": {
+        "xs": 4,
+        "sm": 8,
+        "md": 16,
+        "lg": 24,
+        "xl": 32
+      }
+    },
+    "icons": {
+      "set": "Tabler Icons atau Lucide (outline)",
+      "map": {
+        "badge_user": "user-circle",
+        "badge_admin": "user-circle",
+        "menu_toggle": "menu-2",
+        "dashboard": "home",
+        "data_penyakit": "book-open",
+        "data_gejala": "file-text",
+        "data_aturan": "scale",
+        "nilai_cf": "chart-bar",
+        "logout": "logout",
+        "info_penyakit_card": "clipboard-list",
+        "konsultasi_card": "stethoscope",
+        "hasil_diagnosa": "clipboard-check",
+        "arrow_next": "arrow-right",
+        "arrow_back": "arrow-left",
+        "edit": "pencil",
+        "delete": "trash",
+        "username": "user",
+        "password": "lock",
+        "password_toggle": "eye-off"
+      }
+    },
+    "components": {
+      "badge_role": {
+        "text": [
+          "USER",
+          "ADMIN"
+        ],
+        "style": "pill kecil, border hitam 2px, latar abu terang, ikon user-circle di kiri",
+        "position": "kiri atas header"
+      },
+      "navbar_public": {
+        "left": "badge USER + judul 'Sistem Pakar Penyakit Tanaman' (bold)",
+        "right": [
+          "Beranda",
+          "Info Penyakit",
+          "Konsultasi"
+        ],
+        "style": "latar abu, garis bawah hitam tebal, tinggi sekitar 56px",
+        "active_link": "bold + garis bawah"
+      },
+      "header_admin": {
+        "left": "badge ADMIN + ikon hamburger + judul halaman (bold)",
+        "right": "ikon user-circle + teks 'Admin'",
+        "style": "latar abu, garis bawah hitam"
+      },
+      "sidebar_admin": {
+        "width_px": 160,
+        "items": [
+          "Dashboard",
+          "Data Penyakit",
+          "Data Gejala",
+          "Data Aturan (Rule)",
+          "Nilai CF",
+          "Logout"
+        ],
+        "item_style": "ikon + teks kecil bold; item aktif berlatar #666666 teks putih rounded",
+        "border": "garis hitam tebal di sisi kanan"
+      },
+      "card": {
+        "bg": "surface",
+        "border": "2px hitam",
+        "radius": 12,
+        "padding": 16
+      },
+      "menu_card": {
+        "extends": "card",
+        "contains": [
+          "ikon besar",
+          "judul bold",
+          "deskripsi kecil",
+          "panah kanan bawah"
+        ],
+        "hover": "latar abu terang"
+      },
+      "stat_card": {
+        "extends": "card",
+        "contains": [
+          "angka besar bold",
+          "label dua baris",
+          "ikon kanan atas"
+        ]
+      },
+      "data_table": {
+        "header": "latar #666666 teks putih bold",
+        "cell": "border 1px hitam",
+        "row_height_px": 36,
+        "action_column": "ikon pencil dan trash"
+      },
+      "pagination": {
+        "format": "< 1 2 3 >",
+        "item": "kotak kecil bergaris, halaman aktif latar #666666 teks putih"
+      },
+      "button_primary": {
+        "bg": "#1A1A1A",
+        "text": "#FFFFFF",
+        "radius": 8,
+        "weight": 700
+      },
+      "button_outline": {
+        "bg": "#FFFFFF",
+        "border": "2px hitam",
+        "text": "#000000",
+        "radius": 8,
+        "weight": 700,
+        "example": "+ Tambah Penyakit, Kembali ke Beranda"
+      },
+      "input_text": {
+        "bg": "#B3B3B3",
+        "radius": 8,
+        "icon_left": true,
+        "height_px": 40
+      },
+      "checkbox": {
+        "size_px": 24,
+        "border": "2px",
+        "radius": 4
+      },
+      "radio_list": {
+        "layout": "vertikal, lingkaran + label",
+        "used_in": "panel Tingkat Keyakinan"
+      },
+      "panel_keyakinan": {
+        "bg": "#666666",
+        "text": "#FFFFFF",
+        "radius": 12,
+        "title": "Tingkat Keyakinan",
+        "subtitle": "Pilih Tingkat Keyakinan Anda untuk Gejala yang dipilih",
+        "contains": [
+          "radio_list",
+          "button Proses Diagnosa"
+        ]
+      },
+      "progress_bar": {
+        "height_px": 14,
+        "track": "#8C8C8C",
+        "fill": "#000000",
+        "radius": 999,
+        "label": "persen di kanan"
+      },
+      "modal_derived": {
+        "use": "form tambah/ubah dan konfirmasi hapus",
+        "style": "card 2px hitam di atas overlay hitam 45%"
+      },
+      "toast_derived": {
+        "use": "notifikasi sukses/gagal setelah simpan, ubah, hapus",
+        "position": "kanan atas",
+        "auto_hide_seconds": 4
+      },
+      "empty_state_derived": {
+        "text": "Belum ada data",
+        "style": "teks tengah abu"
+      }
+    },
+    "responsive": {
+      "note": "Wireframe hanya desktop. Petani kemungkinan memakai HP, jadi rancang mobile-first (derived).",
+      "breakpoints_px": {
+        "mobile": 0,
+        "tablet": 768,
+        "desktop": 1024
+      },
+      "rules": [
+        "Navbar publik: di mobile menjadi hamburger.",
+        "Beranda: dua menu_card bertumpuk di mobile.",
+        "Konsultasi: tabel gejala menjadi daftar kartu; panel Tingkat Keyakinan berpindah ke bawah (atau bottom sheet).",
+        "Admin: sidebar menjadi drawer yang dibuka ikon hamburger (ikon sudah ada di header wireframe).",
+        "Tabel admin: overflow-x auto di dalam container."
+      ]
+    },
+    "accessibility_derived": [
+      "Kontras teks minimal 4.5:1",
+      "Label form terhubung ke input",
+      "Fokus keyboard terlihat",
+      "Checkbox dan radio punya area sentuh minimal 44px di mobile"
+    ]
+  },
+  "layouts": {
+    "layout_publik": {
+      "file": "resources/views/layouts/publik.blade.php",
+      "structure": [
+        "navbar_public",
+        "main (page content, bg #D9D9D9)",
+        "footer_derived (opsional: catatan bahwa sistem hanya identifikasi awal)"
+      ],
+      "used_by": [
+        "beranda",
+        "info_penyakit",
+        "konsultasi",
+        "hasil_diagnosa"
+      ]
+    },
+    "layout_admin": {
+      "file": "resources/views/layouts/admin.blade.php",
+      "structure": [
+        "header_admin",
+        "sidebar_admin",
+        "main (bg putih)"
+      ],
+      "used_by": [
+        "dashboard",
+        "data_penyakit",
+        "data_gejala",
+        "data_aturan",
+        "nilai_cf"
+      ]
+    },
+    "layout_auth": {
+      "file": "resources/views/admin/auth/login.blade.php",
+      "structure": [
+        "badge ADMIN kiri atas",
+        "login_card di tengah layar"
+      ],
+      "used_by": [
+        "login_admin"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "beranda",
+      "name": "Halaman Awal Website (User)",
+      "route": "GET /",
+      "access": "publik",
+      "source": "wireframe Gambar 15",
+      "layout": "layout_publik",
+      "purpose": "Menyambut pengguna dan mengarahkan ke Info Penyakit atau Konsultasi.",
+      "ui": [
+        {
+          "component": "hero",
+          "title": "Selamat Datang di Sistem Pakar Penyakit Tanaman",
+          "subtitle": "Deteksi Penyakit Tanaman Bawang Merah dengan Metode Certainty Factor",
+          "illustration": "gambar garis bawang merah di kanan hero"
+        },
+        {
+          "component": "menu_card",
+          "icon": "clipboard-list",
+          "title": "Lihat Informasi Penyakit",
+          "text": "Pelajari Informasi Mengenai Jenis-jenis Penyakit Tanaman Bawang Merah",
+          "arrow": "arrow-right",
+          "link": "GET /info-penyakit"
+        },
+        {
+          "component": "menu_card",
+          "icon": "stethoscope",
+          "title": "Konsultasi",
+          "text": "Lakukan Konsultasi Untuk Mengetahui Penyakit Berdasarkan Gejala Yang dialami",
+          "arrow": "arrow-right",
+          "link": "GET /konsultasi"
+        }
+      ],
+      "data": "tidak ada",
+      "states": [
+        "default"
+      ]
+    },
+    {
+      "id": "info_penyakit",
+      "name": "Halaman Informasi Penyakit (User)",
+      "route": "GET /info-penyakit",
+      "access": "publik, tanpa login",
+      "source": "wireframe Gambar 16",
+      "layout": "layout_publik",
+      "purpose": "Katalog 6 penyakit bawang merah beserta penyebabnya.",
+      "ui": [
+        {
+          "component": "page_header",
+          "back": "arrow-left ke /",
+          "title": "Informasi Penyakit",
+          "subtitle": "Berikut adalah daftar penyakit tanaman bawang merah beserta penyebabnya"
+        },
+        {
+          "component": "data_table",
+          "columns": [
+            "No",
+            "Kode",
+            "Penyakit",
+            "Penyebab"
+          ],
+          "rows_source": "penyakit (urut kode)",
+          "row_example": [
+            "1",
+            "P1",
+            "Bercak Ungu",
+            "(diisi pakar)"
+          ]
+        }
+      ],
+      "derived_enhancements": [
+        "Baris dapat diklik untuk membuka detail (deskripsi, gejala khas, solusi) dalam modal.",
+        "Gambar penyakit Gambar 1.a-1.f dari proposal dapat dipakai sebagai foto referensi di detail."
+      ],
+      "data": "penyakit.kode, nama, nama_ilmiah, penyebab",
+      "states": [
+        "default",
+        "empty"
+      ]
+    },
+    {
+      "id": "konsultasi",
+      "name": "Halaman Konsultasi (User)",
+      "route": "GET /konsultasi (tampil form), POST /konsultasi (proses)",
+      "access": "publik, tanpa login",
+      "source": "wireframe Gambar 17",
+      "layout": "layout_publik",
+      "purpose": "Petani memilih gejala dan tingkat keyakinan, lalu memproses diagnosa.",
+      "ui": [
+        {
+          "component": "page_header",
+          "back": "arrow-left ke /",
+          "title": "Konsultasi",
+          "subtitle": "Pilih gejala yang sesuai dengan kondisi tanaman anda"
+        },
+        {
+          "component": "data_table",
+          "columns": [
+            "No",
+            "Kode",
+            "Gejala",
+            "Pilih"
+          ],
+          "rows_source": "gejala G1-G13 (urut kode)",
+          "pilih_column": "checkbox"
+        },
+        {
+          "component": "panel_keyakinan",
+          "position": "kanan tabel",
+          "title": "Tingkat Keyakinan",
+          "subtitle": "Pilih Tingkat Keyakinan Anda untuk Gejala yang dipilih",
+          "radio_options_in_order": [
+            "Sangat Yakin",
+            "Yakin",
+            "Cukup Yakin",
+            "Sedikit Yakin",
+            "Kurang Yakin",
+            "Tidak Yakin"
+          ],
+          "button": {
+            "label": "Proses Diagnosa",
+            "style": "button_primary"
+          }
+        }
+      ],
+      "interaction_decision": {
+        "problem": "Wireframe hanya punya satu panel radio, sedangkan flowchart user (Gambar 7) dan rumus CF membutuhkan CF user untuk tiap gejala.",
+        "solution": "Setiap baris yang dicentang memiliki nilai keyakinannya sendiri. Panel kanan mengedit baris yang sedang aktif (diklik terakhir). Baris tercentang menampilkan label kecil level keyakinannya, misalnya 'Yakin'.",
+        "default_level": "belum dipilih (wajib dipilih sebelum proses)"
+      },
+      "interactions": [
+        "Centang gejala: baris menjadi aktif dan panel keyakinan menyala.",
+        "Pilih radio: nilai cf_user baris aktif tersimpan di state form (hidden input).",
+        "Hapus centang: cf_user baris dihapus.",
+        "Klik Proses Diagnosa: POST /konsultasi."
+      ],
+      "validation": [
+        {
+          "rule": "Minimal 2 gejala dipilih",
+          "message": "Pilih minimal 2 gejala agar sistem dapat mendiagnosis."
+        },
+        {
+          "rule": "Setiap gejala terpilih wajib punya tingkat keyakinan",
+          "message": "Tentukan tingkat keyakinan untuk gejala: {kode}."
+        },
+        {
+          "rule": "Tingkat keyakinan harus salah satu dari 0,2 / 0,4 / 0,6 / 0,8 / 1,0 (0,0 ditolak, lihat business_logic.decisions)",
+          "message": "Tingkat keyakinan tidak valid."
+        }
+      ],
+      "on_success": "redirect ke GET /konsultasi/{token}",
+      "states": [
+        "default",
+        "validation_error",
+        "loading (tombol disabled saat submit)"
+      ]
+    },
+    {
+      "id": "hasil_diagnosa",
+      "name": "Halaman Hasil Diagnosa (User)",
+      "route": "GET /konsultasi/{token}",
+      "access": "publik (siapa pun yang memegang token)",
+      "source": "wireframe Gambar 18",
+      "layout": "layout_publik",
+      "purpose": "Menampilkan penyakit utama, persentase keyakinan, penyakit lain yang mungkin, dan solusi.",
+      "ui": [
+        {
+          "component": "page_header",
+          "icon": "clipboard-check",
+          "title": "Hasil Diagnosa",
+          "subtitle": "Berdasarkan gejala yang anda pilih, berikut adalah hasil diagnosa penyakit"
+        },
+        {
+          "component": "result_card_main",
+          "left": {
+            "title": "{nama penyakit, HURUF KAPITAL, bold besar}",
+            "subtitle": "{nama ilmiah}"
+          },
+          "right": {
+            "label": "Tingkat Keyakinan",
+            "value": "{persen} %",
+            "progress_bar": true
+          },
+          "example": "BERCAK UNGU / Alternaria porri / 85 %"
+        },
+        {
+          "component": "result_list_other",
+          "title": "Penyakit Lain yang Kemungkinan dialami",
+          "item": "nomor. NAMA PENYAKIT (nama ilmiah) + progress_bar + persen",
+          "example_items": [
+            "1. EMBUN BULUK (Peronospora destructor) 62%",
+            "2. ANTRAKNOSA (Colletotrichum gloeosporioides) 45%",
+            "3. BERCAK DAUN (Cercospora duddiae) 28%"
+          ],
+          "max_items": 3,
+          "sort": "persentase menurun"
+        },
+        {
+          "component": "button_group",
+          "buttons": [
+            {
+              "label": "Konsultasi lagi",
+              "style": "button_primary",
+              "link": "GET /konsultasi"
+            },
+            {
+              "label": "Kembali ke Beranda",
+              "style": "button_outline",
+              "link": "GET /"
+            }
+          ]
+        }
+      ],
+      "derived_sections": [
+        {
+          "component": "solusi_penanganan",
+          "note": "Use case 'Lihat solusi penanganan' dan Bab I butuh ini, tetapi belum ada di wireframe. Letakkan di antara daftar penyakit lain dan tombol.",
+          "content": "penyakit.solusi (diisi pakar)"
+        },
+        {
+          "component": "ringkasan_gejala",
+          "content": "Daftar gejala yang dipilih beserta level keyakinannya"
+        },
+        {
+          "component": "disclaimer",
+          "content": "Hasil ini adalah identifikasi awal dan tidak menggantikan keputusan pakar atau penyuluh pertanian."
+        }
+      ],
+      "states": [
+        {
+          "state": "terdiagnosis",
+          "ui": "tampilan di atas"
+        },
+        {
+          "state": "tidak_terdiagnosis",
+          "ui": "kartu pesan: 'Gejala yang dipilih belum cocok dengan aturan penyakit mana pun.' + saran menambah/mengubah gejala + tombol Konsultasi lagi",
+          "source": "flowchart user Gambar 7 (Hasil tidak terdiagnosis)"
+        },
+        {
+          "state": "token_tidak_ditemukan",
+          "ui": "halaman 404"
+        }
+      ]
+    },
+    {
+      "id": "login_admin",
+      "name": "Halaman Login (Admin)",
+      "route": "GET /admin/login, POST /admin/login",
+      "access": "tamu (redirect ke dashboard bila sudah login)",
+      "source": "wireframe Gambar 9",
+      "layout": "layout_auth",
+      "purpose": "Autentikasi admin sebelum mengakses panel.",
+      "ui": [
+        {
+          "component": "badge_role",
+          "text": "ADMIN",
+          "position": "kiri atas halaman"
+        },
+        {
+          "component": "login_card",
+          "radius": 32,
+          "border": "3px hitam",
+          "latar": "abu terang",
+          "contains": [
+            {
+              "type": "title",
+              "text": "SISTEM PAKAR DIAGNOSA PENYAKIT TANAMAN BAWANG MERAH",
+              "align": "center",
+              "weight": "bold"
+            },
+            {
+              "type": "divider_with_label",
+              "label": "Login Admin"
+            },
+            {
+              "type": "input",
+              "name": "username",
+              "placeholder": "Username",
+              "icon": "user"
+            },
+            {
+              "type": "input",
+              "name": "password",
+              "placeholder": "Password",
+              "icon": "lock",
+              "toggle": "eye-off (tampilkan/sembunyikan password)"
+            },
+            {
+              "type": "button",
+              "label": "LOGIN",
+              "style": "hitam penuh, teks putih, lebar penuh"
+            }
+          ]
+        }
+      ],
+      "validation": [
+        {
+          "field": "username",
+          "rule": "required",
+          "message": "Username wajib diisi."
+        },
+        {
+          "field": "password",
+          "rule": "required",
+          "message": "Password wajib diisi."
+        },
+        {
+          "rule": "kredensial salah",
+          "message": "Username atau password salah."
+        }
+      ],
+      "security_derived": [
+        "Rate limiting login (throttle 5 percobaan/menit)",
+        "Regenerate session setelah login",
+        "Password di-hash (bcrypt/argon2)"
+      ],
+      "on_success": "redirect ke /admin/dashboard"
+    },
+    {
+      "id": "dashboard",
+      "name": "Halaman Dashboard (Admin)",
+      "route": "GET /admin/dashboard",
+      "access": "admin",
+      "source": "wireframe Gambar 10",
+      "layout": "layout_admin",
+      "header_title": "Dashboard",
+      "purpose": "Ringkasan data sistem dan navigasi.",
+      "ui": [
+        {
+          "component": "stat_card",
+          "icon": "book-open",
+          "label": "Data Penyakit",
+          "value_source": "count(penyakit)",
+          "expected_value": 6
+        },
+        {
+          "component": "stat_card",
+          "icon": "file-text",
+          "label": "Data Gejala",
+          "value_source": "count(gejala)",
+          "expected_value": 13,
+          "note": "Wireframe menulis 20; yang benar menurut Tabel 2 adalah 13."
+        },
+        {
+          "component": "stat_card",
+          "icon": "scale",
+          "label": "Aturan (Rule)",
+          "value_source": "count(aturan)",
+          "expected_value": 25
+        },
+        {
+          "component": "stat_card",
+          "icon": "chart-bar",
+          "label": "Nilai CF",
+          "value_source": "count(nilai_cf)",
+          "expected_value": 32,
+          "note": "Wireframe menampilkan X (placeholder). 32 = jumlah relasi gejala-penyakit di Tabel 5."
+        },
+        {
+          "component": "info_card",
+          "title": "Informasi Sistem",
+          "text": "sistem pakar ini digunakan untuk mendiagnosa penyakit tanaman bawang merah berdasarkan gejala yang dialami tanaman dengan metode Certainty Factor."
+        }
+      ],
+      "derived_enhancements": [
+        "Jumlah konsultasi total",
+        "5 konsultasi terbaru"
+      ]
+    },
+    {
+      "id": "data_penyakit",
+      "name": "Halaman Data Penyakit (Admin)",
+      "route": "GET /admin/penyakit; POST /admin/penyakit; PUT /admin/penyakit/{id}; DELETE /admin/penyakit/{id}",
+      "access": "admin",
+      "source": "wireframe Gambar 11",
+      "layout": "layout_admin",
+      "header_title": "Data Penyakit",
+      "ui": [
+        {
+          "component": "button_outline",
+          "label": "+ Tambah Penyakit",
+          "position": "kanan atas konten"
+        },
+        {
+          "component": "data_table",
+          "columns": [
+            "NO",
+            "Kode Penyakit",
+            "Nama Penyakit",
+            "Deskripsi Singkat",
+            "Aksi"
+          ],
+          "actions": [
+            "edit (pencil)",
+            "hapus (trash)"
+          ]
+        }
+      ],
+      "form_derived": {
+        "type": "modal atau halaman create/edit",
+        "fields": [
+          {
+            "name": "kode",
+            "type": "text",
+            "rule": "required|unique|format P{angka}"
+          },
+          {
+            "name": "nama",
+            "type": "text",
+            "rule": "required|max:100"
+          },
+          {
+            "name": "nama_ilmiah",
+            "type": "text",
+            "rule": "nullable|max:150"
+          },
+          {
+            "name": "deskripsi",
+            "type": "textarea",
+            "rule": "nullable"
+          },
+          {
+            "name": "penyebab",
+            "type": "textarea",
+            "rule": "nullable"
+          },
+          {
+            "name": "solusi",
+            "type": "textarea",
+            "rule": "required (dipakai di hasil diagnosa)"
+          }
+        ]
+      },
+      "delete_rule": "Konfirmasi dulu. Jika penyakit sudah dipakai di hasil_diagnosis, tolak dengan pesan 'Penyakit sudah dipakai pada riwayat konsultasi'. Aturan dan nilai CF terkait ikut terhapus (cascade) setelah konfirmasi eksplisit.",
+      "note": "Wireframe menulis penyakit ke-6 sebagai 'Busuk Umbi' dan urutan kode berbeda; yang benar mengikuti Tabel 1 (Mati Pucuk = P4)."
+    },
+    {
+      "id": "data_gejala",
+      "name": "Halaman Data Gejala (Admin)",
+      "route": "GET /admin/gejala; POST; PUT /{id}; DELETE /{id}",
+      "access": "admin",
+      "source": "wireframe Gambar 12",
+      "layout": "layout_admin",
+      "header_title": "Data Gejala",
+      "ui": [
+        {
+          "component": "button_outline",
+          "label": "+ Tambah Gejala"
+        },
+        {
+          "component": "data_table",
+          "columns": [
+            "NO",
+            "Kode Gejala",
+            "Gejala",
+            "Aksi"
+          ],
+          "actions": [
+            "edit",
+            "hapus"
+          ]
+        }
+      ],
+      "form_derived": {
+        "fields": [
+          {
+            "name": "kode",
+            "rule": "required|unique|format G{angka}"
+          },
+          {
+            "name": "nama",
+            "rule": "required|max:150"
+          }
+        ]
+      },
+      "delete_rule": "Tolak bila gejala dipakai pada aturan, nilai CF, atau riwayat konsultasi; tampilkan daftar pemakai."
+    },
+    {
+      "id": "data_aturan",
+      "name": "Halaman Data Aturan / Rule (Admin)",
+      "route": "GET /admin/aturan; POST; PUT /{id}; DELETE /{id}",
+      "access": "admin",
+      "source": "wireframe Gambar 13",
+      "layout": "layout_admin",
+      "header_title": "Data Aturan (Rule)",
+      "ui": [
+        {
+          "component": "button_outline",
+          "label": "+ Tambah Aturan"
+        },
+        {
+          "component": "data_table",
+          "columns": [
+            "NO",
+            "Aturan",
+            "Aksi"
+          ],
+          "aturan_format": "IF G3 AND G1 THEN P1",
+          "row_color": "berbeda per penyakit untuk memudahkan baca (sesuai teks Gambar 13); gunakan badge/garis kiri berwarna pada tema abu-abu",
+          "actions": [
+            "edit",
+            "hapus"
+          ]
+        },
+        {
+          "component": "pagination",
+          "format": "< 1 2 3 >",
+          "per_page": 10
+        }
+      ],
+      "form_derived": {
+        "fields": [
+          {
+            "name": "kode",
+            "rule": "required|unique|format R{angka} (boleh otomatis)"
+          },
+          {
+            "name": "gejala_ids",
+            "type": "multi-select",
+            "rule": "required|min:2|distinct"
+          },
+          {
+            "name": "penyakit_id",
+            "type": "select",
+            "rule": "required"
+          }
+        ],
+        "extra_rules": [
+          "Gejala yang dipilih harus punya nilai_cf untuk penyakit tersebut, atau tampilkan peringatan.",
+          "Tolak rule duplikat (kombinasi gejala dan penyakit sama)."
+        ]
+      },
+      "note": "Wireframe menampilkan contoh rule 3 gejala (IF G3 AND G4 AND G9); rule final di proposal semuanya 2 gejala. Form tetap mendukung 2 gejala atau lebih."
+    },
+    {
+      "id": "nilai_cf",
+      "name": "Halaman Kelola Nilai CF (Admin)",
+      "route": "GET /admin/nilai-cf; POST; PUT /{gejala_id}; DELETE /{gejala_id}",
+      "access": "admin",
+      "source": "wireframe Gambar 14",
+      "layout": "layout_admin",
+      "header_title": "Kelola Nilai CF",
+      "ui": [
+        {
+          "component": "button_outline",
+          "label": "+ Tambah Nilai CF",
+          "note": "Wireframe salah menulis '+ Tambah Aturan'."
+        },
+        {
+          "component": "data_table",
+          "columns": [
+            "Kode",
+            "Gejala",
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6",
+            "Aksi"
+          ],
+          "layout": "pivot: satu baris per gejala, kolom per penyakit, sel menampilkan cf_pakar (kosong bila tidak ada relasi)",
+          "actions": [
+            "edit",
+            "hapus"
+          ]
+        },
+        {
+          "component": "pagination",
+          "format": "< 1 2 3 >",
+          "per_page": 10
+        }
+      ],
+      "form_derived": {
+        "title": "Ubah Nilai CF untuk {kode gejala}",
+        "fields": [
+          {
+            "name": "per penyakit P1..P6",
+            "inputs": [
+              "mb (0-1)",
+              "md (0-1)"
+            ],
+            "computed": "cf_pakar = mb - md (tampil otomatis, hanya baca)"
+          }
+        ],
+        "rules": [
+          "mb dan md antara 0 dan 1, step 0,1",
+          "cf_pakar harus antara 0 dan 1 (mb >= md)",
+          "Kosongkan pasangan untuk menghapus relasi gejala-penyakit"
+        ]
+      },
+      "note": "Deskripsi Gambar 14 menyebut tabel menampilkan MB dan MD, tetapi kolomnya hanya P1-P6. Solusi: tabel menampilkan cf_pakar; MB dan MD terlihat di form edit."
+    }
+  ],
+  "navigation_map": {
+    "public": {
+      "beranda": [
+        "info_penyakit",
+        "konsultasi"
+      ],
+      "info_penyakit": [
+        "beranda"
+      ],
+      "konsultasi": [
+        "hasil_diagnosa",
+        "beranda"
+      ],
+      "hasil_diagnosa": [
+        "konsultasi",
+        "beranda"
+      ]
+    },
+    "admin": {
+      "login_admin": [
+        "dashboard"
+      ],
+      "dashboard": [
+        "data_penyakit",
+        "data_gejala",
+        "data_aturan",
+        "nilai_cf",
+        "logout"
+      ]
+    }
+  },
+  "knowledge_base": {
+    "source": "Tabel 1-6 proposal. Gunakan langsung untuk seeder.",
+    "penyakit": [
+      {
+        "kode": "P1",
+        "nama": "Bercak Ungu",
+        "nama_ilmiah": "Alternaria porri",
+        "penyebab": "pakar_todo",
+        "deskripsi": "pakar_todo",
+        "solusi": "pakar_todo"
+      },
+      {
+        "kode": "P2",
+        "nama": "Embun Buluk",
+        "nama_ilmiah": "Peronospora destructor",
+        "penyebab": "pakar_todo",
+        "deskripsi": "pakar_todo",
+        "solusi": "pakar_todo"
+      },
+      {
+        "kode": "P3",
+        "nama": "Antraknosa",
+        "nama_ilmiah": "Colletotrichum gloeosporioides",
+        "penyebab": "pakar_todo",
+        "deskripsi": "pakar_todo",
+        "solusi": "pakar_todo"
+      },
+      {
+        "kode": "P4",
+        "nama": "Mati Pucuk",
+        "nama_ilmiah": null,
+        "penyebab": "pakar_todo",
+        "deskripsi": "pakar_todo",
+        "solusi": "pakar_todo"
+      },
+      {
+        "kode": "P5",
+        "nama": "Moler / Layu Fusarium",
+        "nama_ilmiah": "Fusarium oxysporum",
+        "penyebab": "pakar_todo",
+        "deskripsi": "pakar_todo",
+        "solusi": "pakar_todo"
+      },
+      {
+        "kode": "P6",
+        "nama": "Bercak Daun",
+        "nama_ilmiah": "Cercospora duddiae",
+        "penyebab": "pakar_todo",
+        "deskripsi": "pakar_todo",
+        "solusi": "pakar_todo"
+      }
+    ],
+    "gejala": [
+      {
+        "kode": "G1",
+        "nama": "Bintik-bintik putih"
+      },
+      {
+        "kode": "G2",
+        "nama": "Bercak daun berwarna putih atau kelabu"
+      },
+      {
+        "kode": "G3",
+        "nama": "Bercak daun berwarna ungu"
+      },
+      {
+        "kode": "G4",
+        "nama": "Bercak hijau"
+      },
+      {
+        "kode": "G5",
+        "nama": "Bercak merah keunguan"
+      },
+      {
+        "kode": "G6",
+        "nama": "Bercak daun berwarna coklat"
+      },
+      {
+        "kode": "G7",
+        "nama": "Bercak daun berwarna putih"
+      },
+      {
+        "kode": "G8",
+        "nama": "Bercak daun putih kekuningan"
+      },
+      {
+        "kode": "G9",
+        "nama": "Daun menguning"
+      },
+      {
+        "kode": "G10",
+        "nama": "Layu"
+      },
+      {
+        "kode": "G11",
+        "nama": "Daun coklat/putih"
+      },
+      {
+        "kode": "G12",
+        "nama": "Daun belang hijau pucat/kuning"
+      },
+      {
+        "kode": "G13",
+        "nama": "Daun kering"
+      }
+    ],
+    "confidence_scale": [
+      {
+        "nilai": 0.0,
+        "label": "Tidak Yakin",
+        "dipakai_di_form": false,
+        "catatan": "Ditolak/dianggap tidak dipilih"
+      },
+      {
+        "nilai": 0.2,
+        "label": "Kurang Yakin",
+        "dipakai_di_form": true
+      },
+      {
+        "nilai": 0.4,
+        "label": "Sedikit Yakin",
+        "dipakai_di_form": true
+      },
+      {
+        "nilai": 0.6,
+        "label": "Cukup Yakin",
+        "dipakai_di_form": true
+      },
+      {
+        "nilai": 0.8,
+        "label": "Yakin",
+        "dipakai_di_form": true
+      },
+      {
+        "nilai": 1.0,
+        "label": "Sangat Yakin",
+        "dipakai_di_form": true
+      }
+    ],
+    "ui_order_radio": [
+      "Sangat Yakin",
+      "Yakin",
+      "Cukup Yakin",
+      "Sedikit Yakin",
+      "Kurang Yakin",
+      "Tidak Yakin"
+    ],
+    "nilai_cf_pakar_by_gejala": {
+      "_note": "Format: gejala -> {penyakit: cf_pakar}. Tabel 5. Total 32 relasi. MB/MD asli dari pakar belum ada di proposal: untuk sementara seed mb = cf_pakar dan md = 0, lalu ganti setelah wawancara pakar.",
+      "G1": {
+        "P1": 0.4,
+        "P6": 0.6
+      },
+      "G2": {
+        "P1": 0.2,
+        "P2": 0.8
+      },
+      "G3": {
+        "P1": 0.8,
+        "P2": 0.2
+      },
+      "G4": {
+        "P1": 0.2,
+        "P2": 0.2,
+        "P3": 0.2
+      },
+      "G5": {
+        "P1": 0.6,
+        "P2": 0.2
+      },
+      "G6": {
+        "P3": 0.8,
+        "P6": 0.6
+      },
+      "G7": {
+        "P1": 0.2,
+        "P3": 0.2
+      },
+      "G8": {
+        "P3": 0.6,
+        "P6": 0.8
+      },
+      "G9": {
+        "P1": 0.2,
+        "P2": 0.6,
+        "P5": 0.2
+      },
+      "G10": {
+        "P2": 0.2,
+        "P3": 0.2,
+        "P4": 0.4,
+        "P5": 0.2
+      },
+      "G11": {
+        "P3": 0.2,
+        "P4": 0.2
+      },
+      "G12": {
+        "P2": 0.8,
+        "P3": 0.4,
+        "P6": 0.2
+      },
+      "G13": {
+        "P1": 0.6,
+        "P2": 0.2,
+        "P4": 0.2
+      }
+    },
+    "rules": [
+      {
+        "kode": "R1",
+        "if": [
+          "G3",
+          "G1"
+        ],
+        "then": "P1"
+      },
+      {
+        "kode": "R2",
+        "if": [
+          "G3",
+          "G13"
+        ],
+        "then": "P1"
+      },
+      {
+        "kode": "R3",
+        "if": [
+          "G3",
+          "G5"
+        ],
+        "then": "P1"
+      },
+      {
+        "kode": "R4",
+        "if": [
+          "G3",
+          "G2"
+        ],
+        "then": "P1"
+      },
+      {
+        "kode": "R5",
+        "if": [
+          "G3",
+          "G4"
+        ],
+        "then": "P1"
+      },
+      {
+        "kode": "R6",
+        "if": [
+          "G3",
+          "G7"
+        ],
+        "then": "P1"
+      },
+      {
+        "kode": "R7",
+        "if": [
+          "G3",
+          "G2"
+        ],
+        "then": "P2"
+      },
+      {
+        "kode": "R8",
+        "if": [
+          "G3",
+          "G12"
+        ],
+        "then": "P2"
+      },
+      {
+        "kode": "R9",
+        "if": [
+          "G3",
+          "G9"
+        ],
+        "then": "P2"
+      },
+      {
+        "kode": "R10",
+        "if": [
+          "G3",
+          "G4"
+        ],
+        "then": "P2"
+      },
+      {
+        "kode": "R11",
+        "if": [
+          "G3",
+          "G5"
+        ],
+        "then": "P2"
+      },
+      {
+        "kode": "R12",
+        "if": [
+          "G3",
+          "G10"
+        ],
+        "then": "P2"
+      },
+      {
+        "kode": "R13",
+        "if": [
+          "G3",
+          "G13"
+        ],
+        "then": "P2"
+      },
+      {
+        "kode": "R14",
+        "if": [
+          "G6",
+          "G7"
+        ],
+        "then": "P3"
+      },
+      {
+        "kode": "R15",
+        "if": [
+          "G6",
+          "G12"
+        ],
+        "then": "P3"
+      },
+      {
+        "kode": "R16",
+        "if": [
+          "G6",
+          "G4"
+        ],
+        "then": "P3"
+      },
+      {
+        "kode": "R17",
+        "if": [
+          "G6",
+          "G8"
+        ],
+        "then": "P3"
+      },
+      {
+        "kode": "R18",
+        "if": [
+          "G6",
+          "G10"
+        ],
+        "then": "P3"
+      },
+      {
+        "kode": "R19",
+        "if": [
+          "G6",
+          "G11"
+        ],
+        "then": "P3"
+      },
+      {
+        "kode": "R20",
+        "if": [
+          "G10",
+          "G11"
+        ],
+        "then": "P4"
+      },
+      {
+        "kode": "R21",
+        "if": [
+          "G10",
+          "G13"
+        ],
+        "then": "P4"
+      },
+      {
+        "kode": "R22",
+        "if": [
+          "G9",
+          "G10"
+        ],
+        "then": "P5"
+      },
+      {
+        "kode": "R23",
+        "if": [
+          "G6",
+          "G8"
+        ],
+        "then": "P6"
+      },
+      {
+        "kode": "R24",
+        "if": [
+          "G6",
+          "G1"
+        ],
+        "then": "P6"
+      },
+      {
+        "kode": "R25",
+        "if": [
+          "G6",
+          "G12"
+        ],
+        "then": "P6"
+      }
+    ],
+    "decision_tree_note": "Gambar 4 adalah visualisasi penelusuran rule (mulai dari G3 dan G6), bukan komponen terpisah. Jangan diimplementasikan sebagai struktur data tambahan; cukup dijelaskan di laporan."
+  },
+  "database": {
+    "engine": "MySQL 8, charset utf8mb4, engine InnoDB",
+    "tables": [
+      {
+        "name": "users",
+        "purpose": "Akun admin",
+        "columns": [
+          "id BIGINT PK auto",
+          "name VARCHAR(100)",
+          "username VARCHAR(50) UNIQUE",
+          "password VARCHAR(255)",
+          "remember_token VARCHAR(100) NULL",
+          "created_at TIMESTAMP",
+          "updated_at TIMESTAMP"
+        ]
+      },
+      {
+        "name": "penyakit",
+        "purpose": "Hipotesis penyakit",
+        "columns": [
+          "id BIGINT PK auto",
+          "kode VARCHAR(10) UNIQUE",
+          "nama VARCHAR(100)",
+          "nama_ilmiah VARCHAR(150) NULL",
+          "deskripsi TEXT NULL",
+          "penyebab TEXT NULL",
+          "solusi TEXT NULL",
+          "timestamps"
+        ]
+      },
+      {
+        "name": "gejala",
+        "purpose": "Fakta/gejala input",
+        "columns": [
+          "id BIGINT PK auto",
+          "kode VARCHAR(10) UNIQUE",
+          "nama VARCHAR(150)",
+          "timestamps"
+        ]
+      },
+      {
+        "name": "aturan",
+        "purpose": "Rule IF-THEN",
+        "columns": [
+          "id BIGINT PK auto",
+          "kode VARCHAR(10) UNIQUE",
+          "penyakit_id FK penyakit.id",
+          "timestamps"
+        ],
+        "fk": "penyakit_id ON DELETE CASCADE"
+      },
+      {
+        "name": "detail_aturan",
+        "purpose": "Gejala penyusun rule (antecedent)",
+        "columns": [
+          "id BIGINT PK auto",
+          "aturan_id FK aturan.id",
+          "gejala_id FK gejala.id"
+        ],
+        "unique": [
+          "aturan_id+gejala_id"
+        ],
+        "fk": "aturan_id CASCADE; gejala_id RESTRICT"
+      },
+      {
+        "name": "nilai_cf",
+        "purpose": "CF pakar per relasi gejala-penyakit",
+        "columns": [
+          "id BIGINT PK auto",
+          "penyakit_id FK penyakit.id",
+          "gejala_id FK gejala.id",
+          "mb DECIMAL(3,2)",
+          "md DECIMAL(3,2) DEFAULT 0",
+          "cf_pakar DECIMAL(3,2) (= mb - md)",
+          "timestamps"
+        ],
+        "unique": [
+          "penyakit_id+gejala_id"
+        ],
+        "fk": "penyakit_id CASCADE; gejala_id RESTRICT"
+      },
+      {
+        "name": "konsultasi",
+        "purpose": "Satu sesi diagnosa (petani anonim)",
+        "columns": [
+          "id BIGINT PK auto",
+          "token CHAR(32) UNIQUE (random, untuk URL hasil)",
+          "nama_petani VARCHAR(100) NULL",
+          "created_at TIMESTAMP",
+          "updated_at TIMESTAMP"
+        ]
+      },
+      {
+        "name": "detail_konsultasi",
+        "purpose": "Gejala yang dipilih beserta CF user",
+        "columns": [
+          "id BIGINT PK auto",
+          "konsultasi_id FK konsultasi.id",
+          "gejala_id FK gejala.id",
+          "cf_user DECIMAL(3,2)"
+        ],
+        "unique": [
+          "konsultasi_id+gejala_id"
+        ],
+        "fk": "konsultasi_id CASCADE; gejala_id RESTRICT"
+      },
+      {
+        "name": "hasil_diagnosis",
+        "purpose": "Satu baris per penyakit kandidat",
+        "columns": [
+          "id BIGINT PK auto",
+          "konsultasi_id FK konsultasi.id",
+          "penyakit_id FK penyakit.id",
+          "nilai_cf DECIMAL(5,4)",
+          "persentase DECIMAL(5,2)",
+          "is_utama BOOLEAN",
+          "rule_terpenuhi JSON (daftar kode rule)",
+          "created_at TIMESTAMP"
+        ],
+        "indexes": [
+          "konsultasi_id",
+          "persentase"
+        ],
+        "fk": "konsultasi_id CASCADE; penyakit_id RESTRICT"
+      }
+    ],
+    "relations": [
+      "penyakit 1..* aturan",
+      "aturan 1..* detail_aturan",
+      "gejala 1..* detail_aturan",
+      "penyakit 1..* nilai_cf",
+      "gejala 1..* nilai_cf",
+      "konsultasi 1..* detail_konsultasi",
+      "gejala 1..* detail_konsultasi",
+      "konsultasi 1..* hasil_diagnosis",
+      "penyakit 1..* hasil_diagnosis"
+    ],
+    "differences_from_class_diagram": [
+      "Tabel user untuk petani dihilangkan (petani tanpa login).",
+      "MB/MD digabung ke nilai_cf (di Class Diagram ada atribut nilai_mb dan nilai_md).",
+      "Kolom solusi ditambahkan di penyakit.",
+      "Detail_Konsultasi.tingkat_keyakinan (String) diganti cf_user DECIMAL agar bisa dihitung."
+    ],
+    "seed_order": [
+      "AdminSeeder",
+      "PenyakitSeeder",
+      "GejalaSeeder",
+      "NilaiCfSeeder",
+      "AturanSeeder (+ detail_aturan)"
+    ],
+    "seed_notes": [
+      "Kredensial admin dibaca dari .env (ADMIN_USERNAME, ADMIN_PASSWORD), jangan ditulis di kode.",
+      "Ekspektasi setelah seeding: 6 penyakit, 13 gejala, 25 aturan (50 detail_aturan), 32 nilai_cf."
+    ]
+  },
+  "routes": {
+    "public": [
+      {
+        "method": "GET",
+        "uri": "/",
+        "controller": "BerandaController@index",
+        "name": "beranda"
+      },
+      {
+        "method": "GET",
+        "uri": "/info-penyakit",
+        "controller": "InfoPenyakitController@index",
+        "name": "info.penyakit"
+      },
+      {
+        "method": "GET",
+        "uri": "/konsultasi",
+        "controller": "KonsultasiController@create",
+        "name": "konsultasi.create"
+      },
+      {
+        "method": "POST",
+        "uri": "/konsultasi",
+        "controller": "KonsultasiController@store",
+        "name": "konsultasi.store",
+        "request": "KonsultasiRequest"
+      },
+      {
+        "method": "GET",
+        "uri": "/konsultasi/{token}",
+        "controller": "KonsultasiController@show",
+        "name": "konsultasi.show"
+      }
+    ],
+    "admin": [
+      {
+        "method": "GET",
+        "uri": "/admin/login",
+        "controller": "Admin\\AuthController@showLogin",
+        "middleware": [
+          "guest"
+        ]
+      },
+      {
+        "method": "POST",
+        "uri": "/admin/login",
+        "controller": "Admin\\AuthController@login",
+        "middleware": [
+          "guest",
+          "throttle:5,1"
+        ]
+      },
+      {
+        "method": "POST",
+        "uri": "/admin/logout",
+        "controller": "Admin\\AuthController@logout",
+        "middleware": [
+          "auth"
+        ]
+      },
+      {
+        "method": "GET",
+        "uri": "/admin/dashboard",
+        "controller": "Admin\\DashboardController@index",
+        "middleware": [
+          "auth",
+          "admin"
+        ]
+      },
+      {
+        "method": "resource",
+        "uri": "/admin/penyakit",
+        "controller": "Admin\\PenyakitController",
+        "middleware": [
+          "auth",
+          "admin"
+        ]
+      },
+      {
+        "method": "resource",
+        "uri": "/admin/gejala",
+        "controller": "Admin\\GejalaController",
+        "middleware": [
+          "auth",
+          "admin"
+        ]
+      },
+      {
+        "method": "resource",
+        "uri": "/admin/aturan",
+        "controller": "Admin\\AturanController",
+        "middleware": [
+          "auth",
+          "admin"
+        ]
+      },
+      {
+        "method": "resource",
+        "uri": "/admin/nilai-cf",
+        "controller": "Admin\\NilaiCfController",
+        "middleware": [
+          "auth",
+          "admin"
+        ],
+        "note": "parameter = gejala_id (satu baris pivot)"
+      }
+    ]
+  },
+  "business_logic": {
+    "formulas": {
+      "cf_pakar": "CF(H,E) = MB(H,E) - MD(H,E)",
+      "cf_gejala": "CF = CF_user x CF_pakar",
+      "cf_combine": "CFcombine = CF1 + CF2 x (1 - CF1), diterapkan bertahap; hasilnya sama dengan 1 - produk(1 - CFi) untuk CF positif",
+      "persentase": "CF_akhir x 100, dibulatkan 1 desimal",
+      "diagnosis_utama": "penyakit dengan CF_akhir tertinggi"
+    },
+    "pipeline": [
+      {
+        "step": 1,
+        "name": "Validasi input",
+        "detail": "Minimal 2 gejala, tiap gejala punya cf_user salah satu dari 0,2/0,4/0,6/0,8/1,0, gejala harus ada di tabel gejala."
+      },
+      {
+        "step": 2,
+        "name": "Forward Chaining",
+        "service": "ForwardChainingService",
+        "detail": "Untuk setiap aturan, jika SEMUA gejala di detail_aturan ada di input, maka rule terpenuhi. Kelompokkan rule terpenuhi per penyakit."
+      },
+      {
+        "step": 3,
+        "name": "Cek hasil kosong",
+        "detail": "Jika tidak ada rule terpenuhi, simpan konsultasi dan tampilkan state tidak_terdiagnosis."
+      },
+      {
+        "step": 4,
+        "name": "Certainty Factor",
+        "service": "CertaintyFactorService",
+        "detail": "Untuk tiap penyakit kandidat: ambil gabungan gejala dari rule-rule yang terpenuhi untuk penyakit itu (tanpa duplikat), hitung CF gejala = cf_user x cf_pakar, lalu kombinasikan bertahap."
+      },
+      {
+        "step": 5,
+        "name": "Urutkan dan tandai",
+        "detail": "Urutkan CF_akhir menurun; baris pertama is_utama = true; tampilkan maksimal 3 penyakit lain di halaman hasil."
+      },
+      {
+        "step": 6,
+        "name": "Simpan",
+        "service": "DiagnosisService",
+        "detail": "Dalam satu DB transaction simpan konsultasi (+token), detail_konsultasi, hasil_diagnosis. Redirect ke /konsultasi/{token}."
+      }
+    ],
+    "pseudocode": [
+      "function diagnose(input: map gejala_id => cf_user):",
+      "  fired = ForwardChaining.match(input.keys)          // [{aturan, penyakit_id, gejala_ids}]",
+      "  if fired is empty: return empty",
+      "  for each penyakit in groupBy(fired, penyakit_id):",
+      "      gejalaSet = union(gejala_ids of fired rules for penyakit)",
+      "      cf = null",
+      "      for g in gejalaSet (urut kode):",
+      "          c = input[g] * nilai_cf[penyakit][g].cf_pakar",
+      "          cf = (cf is null) ? c : cf + c * (1 - cf)",
+      "      results.push({penyakit, cf, rules})",
+      "  sort results by cf desc; mark first as utama"
+    ],
+    "decisions": [
+      {
+        "id": "D1",
+        "topic": "Gejala yang dihitung CF",
+        "decision": "Hanya gejala yang menyusun rule terpenuhi untuk penyakit tersebut.",
+        "why": "Konsisten dengan Forward Chaining dan mudah dijelaskan di sidang. Tulis eksplisit di Bab III."
+      },
+      {
+        "id": "D2",
+        "topic": "Minimal gejala",
+        "decision": "Minimal 2 gejala, karena semua rule berisi 2 gejala.",
+        "why": "Dengan 1 gejala hasil selalu tidak terdiagnosis; lebih baik dicegah di form."
+      },
+      {
+        "id": "D3",
+        "topic": "cf_user 0,0",
+        "decision": "Tidak ditawarkan di form; jika terkirim, ditolak validasi.",
+        "why": "Kontribusinya nol, sama dengan tidak memilih gejala. Opsi 'Tidak Yakin' di wireframe cukup diwakili dengan tidak mencentang."
+      },
+      {
+        "id": "D4",
+        "topic": "Hasil seri (CF sama)",
+        "decision": "Urutkan berdasar jumlah rule terpenuhi (lebih banyak menang), lalu kode penyakit. Jika masih seri, tampilkan keduanya sebagai kemungkinan setara.",
+        "why": "Terjadi nyata: G6 + G8 (keduanya 1,0) menghasilkan P3 = 92% dan P6 = 92%."
+      },
+      {
+        "id": "D5",
+        "topic": "Ambang tampilan",
+        "decision": "Tampilkan semua penyakit dengan CF > 0; atur ambang minimum di config/diagnosa.php bila pakar meminta.",
+        "why": "Proposal tidak menetapkan ambang."
+      },
+      {
+        "id": "D6",
+        "topic": "Presisi",
+        "decision": "Simpan nilai_cf 4 desimal, tampilkan persen 1 desimal. Gunakan pembulatan setelah seluruh perhitungan selesai.",
+        "why": "Menghindari selisih pembulatan antar langkah."
+      }
+    ],
+    "worked_examples": [
+      {
+        "input": {
+          "G3": 1.0,
+          "G1": 0.8
+        },
+        "fired_rules": [
+          "R1"
+        ],
+        "calc": "P1: G3 = 1,0x0,8 = 0,8; G1 = 0,8x0,4 = 0,32; 0,8 + 0,32x(1-0,8) = 0,864",
+        "output": [
+          {
+            "penyakit": "P1",
+            "persen": 86.4
+          }
+        ]
+      },
+      {
+        "input": {
+          "G3": 1.0,
+          "G2": 1.0,
+          "G12": 1.0
+        },
+        "fired_rules": [
+          "R4",
+          "R7",
+          "R8"
+        ],
+        "calc": "P1: 1-(1-0,8)(1-0,2) = 0,84. P2: G3 0,2; G2 0,8; G12 0,8 -> 1-(0,8)(0,2)(0,2) = 0,968",
+        "output": [
+          {
+            "penyakit": "P2",
+            "persen": 96.8
+          },
+          {
+            "penyakit": "P1",
+            "persen": 84.0
+          }
+        ]
+      }
+    ]
+  },
+  "user_flows": {
+    "konsultasi": {
+      "source": "flowchart user Gambar 7",
+      "steps": [
+        "Mulai, akses website",
+        "Pilih menu: Info Penyakit atau Konsultasi",
+        "Jika Konsultasi: pilih gejala yang dialami",
+        "Input tingkat keyakinan tiap gejala",
+        "Cek: gejala dan nilai CF terisi? Jika tidak, kembali ke pilih gejala",
+        "Telusuri rule (Forward Chaining)",
+        "Ada rule terpenuhi? Jika tidak, tampil 'Hasil tidak terdiagnosis'",
+        "Jika ya, proses Certainty Factor",
+        "Tampilkan hasil: penyakit terindikasi, persentase, penyakit lain yang mungkin, solusi penanganan",
+        "Konsultasi lagi? Ya ke pilih gejala, Tidak selesai"
+      ]
+    },
+    "info_penyakit": [
+      "Beranda",
+      "Klik Lihat Informasi Penyakit",
+      "Lihat tabel 6 penyakit",
+      "Selesai/kembali"
+    ],
+    "admin": {
+      "source": "flowchart admin Gambar 6",
+      "steps": [
+        "Mulai, Login Admin",
+        "Login berhasil? Tidak: ulangi login",
+        "Pilih menu: Kelola Penyakit / Gejala / Aturan / Nilai CF",
+        "Tambah, Ubah, atau Hapus data",
+        "Simpan ke database",
+        "Kelola data lain? Ya: kembali ke pilihan menu; Tidak: Logout",
+        "Selesai"
+      ]
+    },
+    "state_machine_konsultasi": {
+      "states": [
+        "form_kosong",
+        "form_terisi",
+        "validasi_gagal",
+        "diproses",
+        "terdiagnosis",
+        "tidak_terdiagnosis"
+      ],
+      "transitions": [
+        "form_kosong -> form_terisi (centang gejala)",
+        "form_terisi -> validasi_gagal (input tidak lengkap)",
+        "validasi_gagal -> form_terisi (perbaiki)",
+        "form_terisi -> diproses (Proses Diagnosa)",
+        "diproses -> terdiagnosis (ada rule terpenuhi)",
+        "diproses -> tidak_terdiagnosis (tidak ada rule terpenuhi)",
+        "terdiagnosis|tidak_terdiagnosis -> form_kosong (Konsultasi lagi)"
+      ]
+    }
+  },
+  "validation_and_security": {
+    "server_side": "Semua validasi dilakukan di FormRequest, validasi klien hanya pelengkap.",
+    "rules": [
+      "Mass assignment dilindungi ($fillable).",
+      "CSRF token pada semua form POST/PUT/DELETE.",
+      "Output Blade di-escape ({{ }}), jangan pakai {!! !!} untuk input pengguna.",
+      "Rute admin memakai middleware auth + admin.",
+      "Token konsultasi acak 32 karakter, tidak berurutan.",
+      "Throttle login 5 kali per menit.",
+      "Pesan error berbahasa Indonesia (lang/id)."
+    ]
+  },
+  "testing": {
+    "unit_tests": [
+      {
+        "id": "UT1",
+        "target": "CertaintyFactorService::combine",
+        "case": "[0.8, 0.32]",
+        "expected": 0.864
+      },
+      {
+        "id": "UT2",
+        "target": "CertaintyFactorService::combine",
+        "case": "[0.2, 0.8, 0.8] urutan apa pun",
+        "expected": 0.968
+      },
+      {
+        "id": "UT3",
+        "target": "ForwardChainingService::match",
+        "case": "input G3,G1",
+        "expected": "hanya R1 terpenuhi"
+      },
+      {
+        "id": "UT4",
+        "target": "ForwardChainingService::match",
+        "case": "input G3 saja",
+        "expected": "tidak ada rule terpenuhi"
+      }
+    ],
+    "black_box_cases": [
+      {
+        "id": "BB01",
+        "feature": "Login admin",
+        "input": "username dan password benar",
+        "expected": "masuk dashboard"
+      },
+      {
+        "id": "BB02",
+        "feature": "Login admin",
+        "input": "password salah",
+        "expected": "pesan 'Username atau password salah.'"
+      },
+      {
+        "id": "BB03",
+        "feature": "Akses admin tanpa login",
+        "input": "buka /admin/dashboard",
+        "expected": "redirect ke login"
+      },
+      {
+        "id": "BB04",
+        "feature": "CRUD penyakit",
+        "input": "tambah, ubah, hapus data valid",
+        "expected": "data tersimpan, berubah, terhapus; toast sukses"
+      },
+      {
+        "id": "BB05",
+        "feature": "CRUD gejala",
+        "input": "kode duplikat",
+        "expected": "ditolak dengan pesan validasi"
+      },
+      {
+        "id": "BB06",
+        "feature": "CRUD aturan",
+        "input": "rule dengan 1 gejala",
+        "expected": "ditolak (minimal 2 gejala)"
+      },
+      {
+        "id": "BB07",
+        "feature": "Ubah nilai CF",
+        "input": "mb 0,9 md 0,3",
+        "expected": "cf_pakar tampil 0,6 dan tersimpan"
+      },
+      {
+        "id": "BB08",
+        "feature": "Konsultasi",
+        "input": "pilih 1 gejala",
+        "expected": "pesan minimal 2 gejala"
+      },
+      {
+        "id": "BB09",
+        "feature": "Konsultasi",
+        "input": "centang gejala tanpa tingkat keyakinan",
+        "expected": "pesan tentukan tingkat keyakinan"
+      },
+      {
+        "id": "BB10",
+        "feature": "Konsultasi",
+        "input": "G3=1,0 dan G1=0,8",
+        "expected": "Bercak Ungu 86,4%"
+      },
+      {
+        "id": "BB11",
+        "feature": "Konsultasi",
+        "input": "G3=1,0, G2=1,0, G12=1,0",
+        "expected": "Embun Buluk 96,8% utama, Bercak Ungu 84,0% penyakit lain"
+      },
+      {
+        "id": "BB12",
+        "feature": "Konsultasi",
+        "input": "G10=1,0 dan G11=1,0",
+        "expected": "Mati Pucuk 52,0%"
+      },
+      {
+        "id": "BB13",
+        "feature": "Konsultasi",
+        "input": "G9=1,0 dan G10=1,0",
+        "expected": "Moler/Layu Fusarium 36,0%"
+      },
+      {
+        "id": "BB14",
+        "feature": "Konsultasi",
+        "input": "G6=1,0 dan G8=1,0",
+        "expected": "Antraknosa 92,0% dan Bercak Daun 92,0% (seri, tampil sesuai keputusan D4)"
+      },
+      {
+        "id": "BB15",
+        "feature": "Konsultasi",
+        "input": "G4 dan G7 (tidak ada rule G4+G7)",
+        "expected": "state tidak terdiagnosis"
+      },
+      {
+        "id": "BB16",
+        "feature": "Hasil diagnosa",
+        "input": "token tidak valid",
+        "expected": "halaman 404"
+      },
+      {
+        "id": "BB17",
+        "feature": "Responsif",
+        "input": "buka konsultasi di layar 360px",
+        "expected": "tidak ada scroll horizontal, panel keyakinan terjangkau"
+      }
+    ],
+    "accuracy_test": {
+      "method": "Pakar membuat N kasus (kombinasi gejala + diagnosis versi pakar). Sistem dijalankan pada kasus yang sama.",
+      "formula": "Akurasi (%) = jumlah kasus sesuai / jumlah seluruh kasus x 100",
+      "table_columns": [
+        "No",
+        "Gejala dan CF user",
+        "Diagnosis pakar",
+        "Diagnosis sistem",
+        "CF sistem (%)",
+        "Sesuai (Ya/Tidak)"
+      ],
+      "suggestion": "Minimal 30 kasus, sebar merata untuk keenam penyakit; masukkan juga kasus ambigu."
+    }
+  },
+  "implementation_order": [
+    "1. Buat proyek Laravel, konfigurasi .env dan MySQL.",
+    "2. Migration semua tabel sesuai bagian database.",
+    "3. Model + relasi Eloquent.",
+    "4. Seeder dari knowledge_base (verifikasi hitungan: 6/13/25/32).",
+    "5. ForwardChainingService + CertaintyFactorService + unit test (UT1-UT4).",
+    "6. DiagnosisService + KonsultasiController + FormRequest.",
+    "7. Layout publik dan halaman beranda, info penyakit, konsultasi, hasil.",
+    "8. Auth admin + middleware + layout admin.",
+    "9. CRUD penyakit, gejala, aturan, nilai CF + dashboard.",
+    "10. Responsif mobile, pesan error, toast.",
+    "11. Feature test dan Black Box Testing (BB01-BB17).",
+    "12. Uji akurasi dengan data pakar, lalu deploy."
+  ],
+  "open_issues_to_fix_in_proposal": [
+    {
+      "issue": "Jumlah gejala: 13 (Bab I, Tabel 2, 4, 5) vs 20 (Gambar 10, Bahan dan Alat, Tabel 7)",
+      "resolved_here_as": 13
+    },
+    {
+      "issue": "Penyakit ke-6 di Gambar 11 bernama Busuk Umbi, padahal daftar resmi Mati Pucuk",
+      "resolved_here_as": "Mati Pucuk (P4) mengikuti Tabel 1"
+    },
+    {
+      "issue": "Judul: sampul hanya Certainty Factor, Bab I menyebut Forward Chaining dan Certainty Factor",
+      "resolved_here_as": "keduanya dipakai"
+    },
+    {
+      "issue": "MB dan MD tidak ada di Tabel 5",
+      "resolved_here_as": "cf_pakar = mb - md; seed sementara mb = cf, md = 0 sampai pakar memberi nilai asli"
+    },
+    {
+      "issue": "Solusi penanganan dan penyebab penyakit belum ada isinya",
+      "resolved_here_as": "kolom pakar_todo, wajib diisi pakar sebelum uji coba"
+    },
+    {
+      "issue": "Wireframe konsultasi hanya punya satu panel keyakinan",
+      "resolved_here_as": "keyakinan per gejala (lihat pages.konsultasi.interaction_decision)"
+    },
+    {
+      "issue": "Tombol '+ Tambah Aturan' di halaman Nilai CF",
+      "resolved_here_as": "'+ Tambah Nilai CF'"
+    },
+    {
+      "issue": "Decision Tree (G3/G6 sebagai akar) tidak mencakup rule berawal G10/G9 (R20-R22)",
+      "resolved_here_as": "implementasi memakai tabel rule, Decision Tree hanya ilustrasi"
+    }
+  ],
+  "question_bank": {
+    "note": "Wireframe Gambar 17 menampilkan gejala sebagai daftar centang. Kalimat pertanyaan di bawah adalah teks bantu (derived) agar petani paham tiap gejala; boleh ditampilkan sebagai tooltip, sub-teks, atau judul langkah pada mode wizard. Redaksi final wajib dikonfirmasi pakar.",
+    "confidence_question": {
+      "text": "Seberapa yakin Anda melihat gejala ini pada tanaman?",
+      "answers_from": "knowledge_base.confidence_scale (hanya 0,2 sampai 1,0)"
+    },
+    "questions": [
+      {
+        "gejala": "G1",
+        "label": "Bintik-bintik putih",
+        "pertanyaan": "Apakah pada daun terdapat bintik-bintik kecil berwarna putih?",
+        "hint": "pakar_todo",
+        "foto_referensi": null
+      },
+      {
+        "gejala": "G2",
+        "label": "Bercak daun berwarna putih atau kelabu",
+        "pertanyaan": "Apakah daun memiliki bercak berwarna putih atau kelabu (abu-abu)?",
+        "hint": "pakar_todo",
+        "foto_referensi": null
+      },
+      {
+        "gejala": "G3",
+        "label": "Bercak daun berwarna ungu",
+        "pertanyaan": "Apakah daun memiliki bercak berwarna ungu?",
+        "hint": "pakar_todo",
+        "foto_referensi": null
+      },
+      {
+        "gejala": "G4",
+        "label": "Bercak hijau",
+        "pertanyaan": "Apakah daun memiliki bercak berwarna hijau?",
+        "hint": "pakar_todo",
+        "foto_referensi": null
+      },
+      {
+        "gejala": "G5",
+        "label": "Bercak merah keunguan",
+        "pertanyaan": "Apakah daun memiliki bercak berwarna merah keunguan?",
+        "hint": "pakar_todo",
+        "foto_referensi": null
+      },
+      {
+        "gejala": "G6",
+        "label": "Bercak daun berwarna coklat",
+        "pertanyaan": "Apakah daun memiliki bercak berwarna coklat?",
+        "hint": "pakar_todo",
+        "foto_referensi": null
+      },
+      {
+        "gejala": "G7",
+        "label": "Bercak daun berwarna putih",
+        "pertanyaan": "Apakah daun memiliki bercak berwarna putih?",
+        "hint": "pakar_todo",
+        "foto_referensi": null
+      },
+      {
+        "gejala": "G8",
+        "label": "Bercak daun putih kekuningan",
+        "pertanyaan": "Apakah daun memiliki bercak berwarna putih kekuningan?",
+        "hint": "pakar_todo",
+        "foto_referensi": null
+      },
+      {
+        "gejala": "G9",
+        "label": "Daun menguning",
+        "pertanyaan": "Apakah daun tampak menguning?",
+        "hint": "pakar_todo",
+        "foto_referensi": null
+      },
+      {
+        "gejala": "G10",
+        "label": "Layu",
+        "pertanyaan": "Apakah daun atau tanaman tampak layu?",
+        "hint": "pakar_todo",
+        "foto_referensi": null
+      },
+      {
+        "gejala": "G11",
+        "label": "Daun coklat/putih",
+        "pertanyaan": "Apakah daun (bukan hanya bercak) berubah menjadi coklat atau putih?",
+        "hint": "pakar_todo: bedakan dari G6 dan G7 yang berupa bercak",
+        "foto_referensi": null
+      },
+      {
+        "gejala": "G12",
+        "label": "Daun belang hijau pucat/kuning",
+        "pertanyaan": "Apakah daun belang-belang berwarna hijau pucat atau kuning?",
+        "hint": "pakar_todo",
+        "foto_referensi": null
+      },
+      {
+        "gejala": "G13",
+        "label": "Daun kering",
+        "pertanyaan": "Apakah daun tampak kering?",
+        "hint": "pakar_todo",
+        "foto_referensi": null
+      }
+    ],
+    "db_note": "Opsional: tambahkan kolom gejala.pertanyaan (TEXT NULL), gejala.hint (TEXT NULL), gejala.foto (VARCHAR NULL) agar pakar dapat mengubahnya dari halaman Data Gejala. Jika dipakai, tambahkan field yang sama di form Gejala."
+  },
+  "consultation_modes": {
+    "default_mode": {
+      "id": "checklist",
+      "source": "wireframe Gambar 17",
+      "description": "Satu halaman: tabel gejala + kotak centang + panel Tingkat Keyakinan + tombol Proses Diagnosa.",
+      "answer_flow": [
+        "Centang gejala yang terlihat",
+        "Pilih Tingkat Keyakinan untuk gejala tersebut",
+        "Ulangi untuk gejala lain",
+        "Klik Proses Diagnosa"
+      ]
+    },
+    "optional_mode_derived": {
+      "id": "wizard_mobile",
+      "description": "Untuk layar kecil: satu pertanyaan per layar, mengikuti pola Y/T pada Decision Tree Gambar 4. Hasil akhirnya tetap sama karena data dikirim ke endpoint yang sama.",
+      "per_question_screen": [
+        "Judul: pertanyaan gejala (question_bank)",
+        "Tombol: Ya / Tidak",
+        "Jika Ya: tampil pilihan keyakinan (Sangat Yakin ... Kurang Yakin)",
+        "Tombol: Kembali / Lanjut",
+        "Indikator: Pertanyaan {n} dari 13"
+      ],
+      "last_screen": "Ringkasan gejala terpilih + tombol Proses Diagnosa (aktif bila minimal 2 gejala).",
+      "note": "Boleh ditunda; bukan bagian wajib proposal."
+    }
+  },
+  "forms": {
+    "login_admin": {
+      "page": "login_admin",
+      "method": "POST /admin/login",
+      "fields": [
+        {
+          "name": "username",
+          "label": "Username",
+          "type": "text",
+          "placeholder": "Username",
+          "required": true,
+          "max": 50,
+          "autocomplete": "username",
+          "autofocus": true,
+          "errors": {
+            "required": "Username wajib diisi."
+          }
+        },
+        {
+          "name": "password",
+          "label": "Password",
+          "type": "password",
+          "placeholder": "Password",
+          "required": true,
+          "autocomplete": "current-password",
+          "toggle_visibility": true,
+          "errors": {
+            "required": "Password wajib diisi."
+          }
+        }
+      ],
+      "submit": {
+        "label": "LOGIN",
+        "loading_label": "Memproses..."
+      },
+      "global_errors": {
+        "invalid": "Username atau password salah.",
+        "throttled": "Terlalu banyak percobaan. Coba lagi dalam {detik} detik."
+      }
+    },
+    "konsultasi": {
+      "page": "konsultasi",
+      "method": "POST /konsultasi",
+      "fields": [
+        {
+          "name": "cf[{gejala_id}]",
+          "label": "Gejala {kode} - {nama}",
+          "type": "checkbox + radio (digabung)",
+          "description": "Kotak centang 'Pilih' per gejala. Bila dicentang, nilai cf_user (0.2/0.4/0.6/0.8/1.0) dikirim; bila tidak, field tidak dikirim.",
+          "options": [
+            {
+              "label": "Sangat Yakin",
+              "value": 1.0
+            },
+            {
+              "label": "Yakin",
+              "value": 0.8
+            },
+            {
+              "label": "Cukup Yakin",
+              "value": 0.6
+            },
+            {
+              "label": "Sedikit Yakin",
+              "value": 0.4
+            },
+            {
+              "label": "Kurang Yakin",
+              "value": 0.2
+            }
+          ],
+          "extra_option_wireframe": {
+            "label": "Tidak Yakin",
+            "value": 0.0,
+            "behavior": "Jika dipilih, centang gejala dibatalkan otomatis (lihat decisions D3)."
+          },
+          "errors": {
+            "min_items": "Pilih minimal 2 gejala agar sistem dapat mendiagnosis.",
+            "missing_level": "Tentukan tingkat keyakinan untuk gejala: {kode}.",
+            "invalid_level": "Tingkat keyakinan tidak valid.",
+            "unknown_gejala": "Gejala tidak dikenali."
+          }
+        },
+        {
+          "name": "nama_petani",
+          "label": "Nama Anda (opsional)",
+          "type": "text",
+          "required": false,
+          "max": 100,
+          "derived": true,
+          "visible_by_default": false,
+          "note": "Hanya aktif jika pakar ingin mencatat nama untuk keperluan uji akurasi. Tidak ada di wireframe."
+        }
+      ],
+      "submit": {
+        "label": "Proses Diagnosa",
+        "disabled_until": "minimal 2 gejala dipilih dan semuanya punya tingkat keyakinan",
+        "loading_label": "Memproses..."
+      },
+      "preserve_input_on_error": true
+    },
+    "penyakit": {
+      "page": "data_penyakit",
+      "methods": [
+        "POST /admin/penyakit",
+        "PUT /admin/penyakit/{id}"
+      ],
+      "fields": [
+        {
+          "name": "kode",
+          "label": "Kode Penyakit",
+          "type": "text",
+          "placeholder": "P7",
+          "required": true,
+          "unique": true,
+          "regex": "^P[0-9]+$",
+          "max": 10,
+          "errors": {
+            "required": "Kode wajib diisi.",
+            "unique": "Kode sudah dipakai.",
+            "regex": "Format kode: huruf P diikuti angka, contoh P7."
+          }
+        },
+        {
+          "name": "nama",
+          "label": "Nama Penyakit",
+          "type": "text",
+          "required": true,
+          "max": 100,
+          "errors": {
+            "required": "Nama penyakit wajib diisi."
+          }
+        },
+        {
+          "name": "nama_ilmiah",
+          "label": "Nama Ilmiah",
+          "type": "text",
+          "required": false,
+          "max": 150,
+          "helper": "Contoh: Alternaria porri"
+        },
+        {
+          "name": "deskripsi",
+          "label": "Deskripsi Singkat",
+          "type": "textarea",
+          "required": false,
+          "max": 500,
+          "helper": "Tampil di kolom Deskripsi Singkat pada tabel."
+        },
+        {
+          "name": "penyebab",
+          "label": "Penyebab",
+          "type": "textarea",
+          "required": false,
+          "helper": "Tampil di halaman Informasi Penyakit (user)."
+        },
+        {
+          "name": "solusi",
+          "label": "Solusi Penanganan",
+          "type": "textarea",
+          "required": true,
+          "errors": {
+            "required": "Solusi penanganan wajib diisi karena ditampilkan pada hasil diagnosa."
+          }
+        }
+      ],
+      "submit_labels": {
+        "create": "Simpan",
+        "update": "Simpan Perubahan",
+        "cancel": "Batal"
+      }
+    },
+    "gejala": {
+      "page": "data_gejala",
+      "methods": [
+        "POST /admin/gejala",
+        "PUT /admin/gejala/{id}"
+      ],
+      "fields": [
+        {
+          "name": "kode",
+          "label": "Kode Gejala",
+          "type": "text",
+          "placeholder": "G14",
+          "required": true,
+          "unique": true,
+          "regex": "^G[0-9]+$",
+          "max": 10,
+          "errors": {
+            "required": "Kode wajib diisi.",
+            "unique": "Kode sudah dipakai.",
+            "regex": "Format kode: huruf G diikuti angka, contoh G14."
+          }
+        },
+        {
+          "name": "nama",
+          "label": "Nama Gejala",
+          "type": "text",
+          "required": true,
+          "max": 150,
+          "errors": {
+            "required": "Nama gejala wajib diisi."
+          }
+        },
+        {
+          "name": "pertanyaan",
+          "label": "Kalimat Pertanyaan",
+          "type": "text",
+          "required": false,
+          "max": 200,
+          "derived": true,
+          "helper": "Opsional, lihat question_bank.db_note."
+        }
+      ],
+      "submit_labels": {
+        "create": "Simpan",
+        "update": "Simpan Perubahan",
+        "cancel": "Batal"
+      }
+    },
+    "aturan": {
+      "page": "data_aturan",
+      "methods": [
+        "POST /admin/aturan",
+        "PUT /admin/aturan/{id}"
+      ],
+      "fields": [
+        {
+          "name": "kode",
+          "label": "Kode Aturan",
+          "type": "text",
+          "placeholder": "R26 (otomatis bila kosong)",
+          "required": false,
+          "unique": true,
+          "regex": "^R[0-9]+$"
+        },
+        {
+          "name": "gejala_ids[]",
+          "label": "Gejala (IF ... AND ...)",
+          "type": "multi-select dengan pencarian",
+          "required": true,
+          "min_items": 2,
+          "distinct": true,
+          "errors": {
+            "min_items": "Pilih minimal 2 gejala.",
+            "distinct": "Gejala tidak boleh sama."
+          }
+        },
+        {
+          "name": "penyakit_id",
+          "label": "Penyakit (THEN)",
+          "type": "select",
+          "required": true,
+          "errors": {
+            "required": "Pilih penyakit."
+          }
+        }
+      ],
+      "live_preview": "IF {G..} AND {G..} THEN {P..}",
+      "extra_validation": {
+        "duplicate_rule": "Aturan dengan kombinasi gejala dan penyakit yang sama sudah ada.",
+        "missing_cf_warning": "Peringatan: gejala {kode} belum punya nilai CF untuk {penyakit}. Tambahkan di menu Nilai CF."
+      },
+      "submit_labels": {
+        "create": "Simpan",
+        "update": "Simpan Perubahan",
+        "cancel": "Batal"
+      }
+    },
+    "nilai_cf": {
+      "page": "nilai_cf",
+      "methods": [
+        "POST /admin/nilai-cf",
+        "PUT /admin/nilai-cf/{gejala_id}"
+      ],
+      "fields": [
+        {
+          "name": "gejala_id",
+          "label": "Gejala",
+          "type": "select (readonly saat edit)",
+          "required": true
+        },
+        {
+          "name": "nilai[{penyakit_id}][mb]",
+          "label": "MB {kode penyakit}",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "step": 0.1,
+          "required": false,
+          "helper": "Measure of Belief dari pakar."
+        },
+        {
+          "name": "nilai[{penyakit_id}][md]",
+          "label": "MD {kode penyakit}",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "step": 0.1,
+          "default": 0,
+          "helper": "Measure of Disbelief dari pakar."
+        },
+        {
+          "name": "cf_pakar (tampilan)",
+          "label": "CF Pakar {kode penyakit}",
+          "type": "readonly",
+          "formula": "MB - MD"
+        }
+      ],
+      "rules": [
+        "Satu baris per penyakit (P1-P6).",
+        "Jika MB kosong, relasi gejala-penyakit dihapus/tidak dibuat.",
+        "MB harus >= MD sehingga CF pakar tidak negatif."
+      ],
+      "errors": {
+        "range": "Nilai harus antara 0 dan 1.",
+        "negative_cf": "MB harus lebih besar atau sama dengan MD."
+      },
+      "submit_labels": {
+        "create": "Simpan",
+        "update": "Simpan Perubahan",
+        "cancel": "Batal"
+      }
+    },
+    "konfirmasi_hapus": {
+      "type": "modal",
+      "title": "Hapus Data",
+      "text": "Yakin ingin menghapus {jenis} '{nama}'? Tindakan ini tidak dapat dibatalkan.",
+      "buttons": {
+        "confirm": "Hapus",
+        "cancel": "Batal"
+      },
+      "blocked_text": "Data tidak dapat dihapus karena masih dipakai oleh: {daftar}."
+    }
+  },
+  "page_events": {
+    "beranda": [
+      {
+        "event": "klik kartu 'Lihat Informasi Penyakit'",
+        "action": "navigasi GET /info-penyakit"
+      },
+      {
+        "event": "klik kartu 'Konsultasi'",
+        "action": "navigasi GET /konsultasi"
+      },
+      {
+        "event": "klik link navbar",
+        "action": "navigasi ke Beranda / Info Penyakit / Konsultasi"
+      }
+    ],
+    "info_penyakit": [
+      {
+        "event": "page load",
+        "action": "query penyakit urut kode, render tabel"
+      },
+      {
+        "event": "klik panah kembali",
+        "action": "navigasi GET /"
+      },
+      {
+        "event": "klik baris (derived)",
+        "action": "buka modal detail penyakit"
+      }
+    ],
+    "konsultasi": [
+      {
+        "event": "page load",
+        "action": "query gejala urut kode, render tabel; panel keyakinan nonaktif"
+      },
+      {
+        "event": "centang gejala",
+        "action": "baris jadi aktif; panel keyakinan aktif; tombol Proses dievaluasi"
+      },
+      {
+        "event": "pilih radio keyakinan",
+        "action": "simpan cf_user baris aktif; tampilkan label level pada baris"
+      },
+      {
+        "event": "hapus centang",
+        "action": "hapus cf_user baris; panel pindah ke baris tercentang lain (jika ada)"
+      },
+      {
+        "event": "klik baris tercentang",
+        "action": "jadikan baris aktif untuk diubah levelnya"
+      },
+      {
+        "event": "klik Proses Diagnosa",
+        "action": "POST /konsultasi; tombol disabled + loading"
+      },
+      {
+        "event": "respons 422",
+        "action": "kembali ke form dengan pesan error dan input lama"
+      },
+      {
+        "event": "respons sukses",
+        "action": "redirect GET /konsultasi/{token}"
+      }
+    ],
+    "hasil_diagnosa": [
+      {
+        "event": "page load",
+        "action": "cari konsultasi by token; tentukan state terdiagnosis/tidak_terdiagnosis"
+      },
+      {
+        "event": "klik Konsultasi lagi",
+        "action": "navigasi GET /konsultasi (form kosong)"
+      },
+      {
+        "event": "klik Kembali ke Beranda",
+        "action": "navigasi GET /"
+      },
+      {
+        "event": "token tidak valid",
+        "action": "404"
+      }
+    ],
+    "login_admin": [
+      {
+        "event": "klik ikon mata",
+        "action": "toggle tampil/sembunyi password"
+      },
+      {
+        "event": "klik LOGIN",
+        "action": "POST /admin/login; sukses redirect dashboard, gagal tampil pesan"
+      }
+    ],
+    "dashboard": [
+      {
+        "event": "page load",
+        "action": "hitung penyakit, gejala, aturan, nilai_cf"
+      },
+      {
+        "event": "klik menu sidebar",
+        "action": "navigasi ke halaman terkait"
+      },
+      {
+        "event": "klik Logout",
+        "action": "POST /admin/logout, redirect ke login"
+      }
+    ],
+    "crud_pages": [
+      {
+        "event": "klik + Tambah ...",
+        "action": "buka form create (modal atau halaman)"
+      },
+      {
+        "event": "klik ikon pencil",
+        "action": "buka form edit terisi data"
+      },
+      {
+        "event": "klik ikon trash",
+        "action": "buka modal konfirmasi hapus"
+      },
+      {
+        "event": "submit valid",
+        "action": "simpan, tutup form, toast 'Data berhasil disimpan.', tabel diperbarui"
+      },
+      {
+        "event": "submit tidak valid",
+        "action": "tampil error di bawah field, form tetap terbuka"
+      },
+      {
+        "event": "klik nomor halaman (pagination)",
+        "action": "muat halaman terkait tanpa kehilangan filter"
+      }
+    ]
+  },
+  "view_models": {
+    "info_penyakit": {
+      "penyakit": [
+        {
+          "no": 1,
+          "kode": "P1",
+          "nama": "Bercak Ungu",
+          "nama_ilmiah": "Alternaria porri",
+          "penyebab": "..."
+        }
+      ]
+    },
+    "konsultasi_form": {
+      "gejala": [
+        {
+          "id": 3,
+          "kode": "G3",
+          "nama": "Bercak daun berwarna ungu",
+          "pertanyaan": "Apakah daun memiliki bercak berwarna ungu?"
+        }
+      ],
+      "levels": [
+        {
+          "label": "Sangat Yakin",
+          "value": 1.0
+        },
+        {
+          "label": "Yakin",
+          "value": 0.8
+        },
+        {
+          "label": "Cukup Yakin",
+          "value": 0.6
+        },
+        {
+          "label": "Sedikit Yakin",
+          "value": 0.4
+        },
+        {
+          "label": "Kurang Yakin",
+          "value": 0.2
+        }
+      ]
+    },
+    "hasil_diagnosa": {
+      "token": "a1b2c3...",
+      "status": "terdiagnosis | tidak_terdiagnosis",
+      "utama": {
+        "kode": "P1",
+        "nama": "Bercak Ungu",
+        "nama_ilmiah": "Alternaria porri",
+        "persentase": 86.4,
+        "solusi": "...",
+        "rule_terpenuhi": [
+          "R1"
+        ]
+      },
+      "lainnya": [
+        {
+          "kode": "P2",
+          "nama": "Embun Buluk",
+          "nama_ilmiah": "Peronospora destructor",
+          "persentase": 62.0
+        }
+      ],
+      "seri": false,
+      "gejala_dipilih": [
+        {
+          "kode": "G3",
+          "nama": "Bercak daun berwarna ungu",
+          "cf_user": 1.0,
+          "label": "Sangat Yakin"
+        }
+      ],
+      "dibuat": "2026-11-23 10:15"
+    },
+    "dashboard": {
+      "jumlah_penyakit": 6,
+      "jumlah_gejala": 13,
+      "jumlah_aturan": 25,
+      "jumlah_nilai_cf": 32
+    },
+    "admin_tables": {
+      "pagination": {
+        "per_page": 10,
+        "current_page": 1,
+        "last_page": 3
+      },
+      "rows": "sesuai kolom tabel di pages"
+    }
+  },
+  "api_contracts": {
+    "post_konsultasi": {
+      "request_form_data": {
+        "cf[3]": "1.0",
+        "cf[1]": "0.8",
+        "nama_petani": "(opsional)",
+        "_token": "csrf"
+      },
+      "request_json_equivalent": {
+        "cf": {
+          "3": 1.0,
+          "1": 0.8
+        }
+      },
+      "success": "302 redirect ke /konsultasi/{token}",
+      "validation_error": "302 kembali ke /konsultasi dengan $errors dan old input (atau 422 bila JSON)",
+      "server_steps": "lihat business_logic.pipeline"
+    },
+    "hasil_json_optional": {
+      "note": "Untuk pengujian/otomasi, route GET /konsultasi/{token}.json dapat mengembalikan view_models.hasil_diagnosa."
+    }
+  },
+  "microcopy": {
+    "app_name": "Sistem Pakar Penyakit Tanaman",
+    "login_title": "SISTEM PAKAR DIAGNOSA PENYAKIT TANAMAN BAWANG MERAH",
+    "nav_public": [
+      "Beranda",
+      "Info Penyakit",
+      "Konsultasi"
+    ],
+    "nav_admin": [
+      "Dashboard",
+      "Data Penyakit",
+      "Data Gejala",
+      "Data Aturan (Rule)",
+      "Nilai CF",
+      "Logout"
+    ],
+    "toast": {
+      "saved": "Data berhasil disimpan.",
+      "updated": "Data berhasil diperbarui.",
+      "deleted": "Data berhasil dihapus.",
+      "error": "Terjadi kesalahan. Silakan coba lagi.",
+      "logout": "Anda telah keluar."
+    },
+    "empty": {
+      "table": "Belum ada data.",
+      "hasil_lainnya": "Tidak ada penyakit lain yang terindikasi."
+    },
+    "hasil": {
+      "tidak_terdiagnosis_title": "Hasil Tidak Terdiagnosis",
+      "tidak_terdiagnosis_text": "Gejala yang Anda pilih belum cocok dengan aturan penyakit mana pun. Coba periksa kembali tanaman dan tambahkan gejala lain yang terlihat.",
+      "seri_notice": "Beberapa penyakit memiliki tingkat keyakinan yang sama. Konsultasikan dengan penyuluh pertanian untuk memastikan.",
+      "disclaimer": "Hasil ini adalah identifikasi awal dan tidak menggantikan keputusan pakar atau penyuluh pertanian."
+    },
+    "errors_http": {
+      "404": "Halaman tidak ditemukan.",
+      "403": "Anda tidak memiliki akses.",
+      "419": "Sesi berakhir. Muat ulang halaman.",
+      "500": "Terjadi kesalahan pada server."
+    }
+  },
+  "page_meta": {
+    "beranda": {
+      "title": "Beranda | Sistem Pakar Penyakit Tanaman"
+    },
+    "info_penyakit": {
+      "title": "Informasi Penyakit | Sistem Pakar Penyakit Tanaman"
+    },
+    "konsultasi": {
+      "title": "Konsultasi | Sistem Pakar Penyakit Tanaman"
+    },
+    "hasil_diagnosa": {
+      "title": "Hasil Diagnosa | Sistem Pakar Penyakit Tanaman"
+    },
+    "login_admin": {
+      "title": "Login Admin | Sistem Pakar Penyakit Tanaman"
+    },
+    "admin_pages": {
+      "title_pattern": "{Halaman} | Admin Sistem Pakar"
+    },
+    "lang": "id",
+    "viewport": "width=device-width, initial-scale=1"
+  },
+  "research_instruments": {
+    "note": "Bukan fitur aplikasi, melainkan alat pengumpulan data penelitian (Bab III, Cara Pengumpulan Data). Dimasukkan agar dokumentasi lengkap.",
+    "kuesioner_petani": {
+      "location": "Desa Siambo, Kabupaten Enrekang",
+      "respondents_stated": 74,
+      "scale": [
+        {
+          "kode": "STS",
+          "label": "Sangat Tidak Setuju",
+          "skor": 1
+        },
+        {
+          "kode": "TS",
+          "label": "Tidak Setuju",
+          "skor": 2
+        },
+        {
+          "kode": "N",
+          "label": "Netral",
+          "skor": 3
+        },
+        {
+          "kode": "S",
+          "label": "Setuju",
+          "skor": 4
+        },
+        {
+          "kode": "SS",
+          "label": "Sangat Setuju",
+          "skor": 5
+        }
+      ],
+      "items_status": "Redaksi pertanyaan di bawah disusun ulang dari hasil survei yang disebut di Bab I (proposal tidak memuat daftar pertanyaannya). Samakan dengan lembar kuesioner asli Anda sebelum dipakai.",
+      "items": [
+        {
+          "no": 1,
+          "indikator": "Temuan penyakit",
+          "pernyataan": "Saya menemukan berbagai jenis penyakit pada tanaman bawang merah saya.",
+          "hasil_di_proposal_persen": 97.26
+        },
+        {
+          "no": 2,
+          "indikator": "Kemiripan gejala",
+          "pernyataan": "Gejala antar penyakit pada bawang merah sering mirip sehingga sulit dibedakan.",
+          "hasil_di_proposal_persen": 95.89
+        },
+        {
+          "no": 3,
+          "indikator": "Kesulitan identifikasi",
+          "pernyataan": "Saya kesulitan menentukan jenis penyakit hanya dari gejala yang terlihat.",
+          "hasil_di_proposal_persen": 94.52
+        },
+        {
+          "no": 4,
+          "indikator": "Keyakinan identifikasi",
+          "pernyataan": "Saya tidak selalu yakin bahwa hasil identifikasi penyakit yang saya lakukan sendiri benar.",
+          "hasil_di_proposal_persen": 97.26
+        },
+        {
+          "no": 5,
+          "indikator": "Keterlambatan penanganan",
+          "pernyataan": "Keterlambatan mengenali penyakit membuat penanganan terlambat atau kurang tepat.",
+          "hasil_di_proposal_persen": 95.89
+        },
+        {
+          "no": 6,
+          "indikator": "Akses pakar",
+          "pernyataan": "Akses konsultasi dengan pakar atau penyuluh tidak selalu mudah tersedia.",
+          "hasil_di_proposal_persen": 97.26
+        },
+        {
+          "no": 7,
+          "indikator": "Kebutuhan tingkat keyakinan",
+          "pernyataan": "Saya membutuhkan informasi tingkat keyakinan agar lebih yakin menentukan tindakan awal.",
+          "hasil_di_proposal_persen": 95.89
+        },
+        {
+          "no": 8,
+          "indikator": "Kebutuhan panduan",
+          "pernyataan": "Saya membutuhkan panduan terstruktur yang menghubungkan gejala dengan jenis penyakit.",
+          "hasil_di_proposal_persen": 97.26
+        },
+        {
+          "no": 9,
+          "indikator": "Manfaat sistem web",
+          "pernyataan": "Sistem berbasis web akan mempermudah saya memperoleh informasi tanpa bertemu langsung dengan pakar.",
+          "hasil_di_proposal_persen": 95.89
+        }
+      ],
+      "check_needed": "Persentase 97,26 / 95,89 / 94,52 setara 71/73, 70/73, 69/73, yaitu basis 73 responden, bukan 74. Cek apakah ada 1 kuesioner tidak valid atau persentase memakai rumus lain, lalu tulis rumusnya di Bab III."
+    },
+    "wawancara_pakar": {
+      "purpose": "Mengisi semua nilai pakar_todo dan memvalidasi knowledge base.",
+      "questions": [
+        "Untuk tiap penyakit P1-P6: apa penyebab, deskripsi singkat, dan gejala khas pada daun?",
+        "Untuk tiap penyakit: apa rekomendasi penanganan (cara, bahan, waktu, tindakan pencegahan)?",
+        "Untuk tiap relasi gejala-penyakit di Tabel 4: berapa MB dan MD? Apa alasannya?",
+        "Apakah 25 rule di Tabel 6 sudah sesuai? Adakah kombinasi gejala penting yang belum ada?",
+        "Bagaimana membedakan G11 (daun coklat/putih) dari G6 dan G7 (bercak)?",
+        "Jika dua penyakit punya keyakinan sama (contoh G6+G8 untuk Antraknosa dan Bercak Daun), apa saran untuk petani?",
+        "Mati Pucuk: apa nama ilmiah atau penyebab yang dipakai di lapangan?",
+        "Apakah ada foto referensi tiap gejala/penyakit yang boleh dipakai di aplikasi?",
+        "Bersediakah Bapak/Ibu membuat minimal 30 kasus uji (gejala + diagnosis pakar) untuk uji akurasi?"
+      ]
+    },
+    "wawancara_petani": {
+      "purpose": "Konfirmasi kebutuhan (Bab I): kesulitan membedakan penyakit pada daun.",
+      "questions": [
+        "Penyakit apa yang paling sering menyerang bawang merah Bapak/Ibu?",
+        "Bagian tanaman mana yang paling sulit dikenali penyakitnya, dan mengapa?",
+        "Bagaimana Bapak/Ibu biasanya mengenali dan menangani penyakit selama ini?",
+        "Perangkat apa yang dipakai (HP/laptop) dan bagaimana sinyal internet di lahan?",
+        "Informasi apa yang ingin ditampilkan pada hasil diagnosa?"
+      ]
+    }
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "note": "Dokumentasi awal: arsitektur, design system, halaman, knowledge base, database, logika, uji."
+    },
+    {
+      "version": "1.1.0",
+      "note": "Menambah question_bank, consultation_modes, forms (semua input), page_events, view_models, api_contracts, microcopy, page_meta, research_instruments."
+    }
+  ]
+}
