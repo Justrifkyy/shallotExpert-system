@@ -7,7 +7,7 @@
     <div class="card admin-form-card">
         <h2>Tambah Data Penyakit</h2>
 
-        <form method="POST" action="{{ route('admin.penyakit.store') }}">
+        <form method="POST" action="{{ route('admin.penyakit.store') }}" enctype="multipart/form-data">
             @csrf
 
             <div class="form-group">
@@ -50,6 +50,13 @@
                 <label for="solusi">Solusi Penanganan</label>
                 <textarea id="solusi" name="solusi" class="form-control" required>{{ old('solusi') }}</textarea>
                 @error('solusi') <p class="form-error">{{ $message }}</p> @enderror
+            </div>
+
+            <div class="form-group">
+                <label for="foto">Foto Penyakit (Opsional — diunggah ke Cloudinary)</label>
+                <input type="file" id="foto" name="foto" class="form-control" accept="image/png,image/jpeg,image/webp">
+                <p class="form-helper">Format JPG, PNG, atau WEBP. Maksimal 5 MB.</p>
+                @error('foto') <p class="form-error">{{ $message }}</p> @enderror
             </div>
 
             <div class="form-actions">

@@ -30,6 +30,7 @@ class PenyakitRequest extends FormRequest
             'deskripsi' => ['nullable', 'string', 'max:500'],
             'penyebab' => ['nullable', 'string'],
             'solusi' => ['required', 'string'],
+            'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ];
     }
 
@@ -45,6 +46,9 @@ class PenyakitRequest extends FormRequest
             'nama_ilmiah.max' => 'Nama ilmiah maksimal 150 karakter.',
             'deskripsi.max' => 'Deskripsi singkat maksimal 500 karakter.',
             'solusi.required' => 'Solusi penanganan wajib diisi karena ditampilkan pada hasil diagnosa.',
+            'foto.image' => 'File harus berupa gambar.',
+            'foto.mimes' => 'Format foto harus JPG, PNG, atau WEBP.',
+            'foto.max' => 'Ukuran foto maksimal 5 MB.',
         ];
     }
 }

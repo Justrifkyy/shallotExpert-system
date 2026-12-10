@@ -31,17 +31,14 @@
                 <label>Gejala (IF ... AND ...) — Pilih minimal 2 gejala</label>
                 <div class="checkbox-grid" id="aturan-gejala-grid">
                     @foreach ($gejala as $g)
-                        @php
-                            $fotoPath = $g->foto ?: (file_exists(public_path("images/{$g->kode}.webp")) ? "images/{$g->kode}.webp" : null);
-                        @endphp
                         <label class="checkbox-option">
                             <input type="checkbox"
                                    name="gejala_ids[]"
                                    value="{{ $g->id }}"
                                    data-kode="{{ $g->kode }}"
                                    @checked(in_array((int) $g->id, $oldGejalaIds, true))>
-                            @if ($fotoPath)
-                                <img src="{{ asset($fotoPath) }}" alt="{{ $g->kode }}" class="chip-thumb" loading="lazy">
+                            @if ($g->foto_url)
+                                <img src="{{ $g->foto_url }}" alt="{{ $g->kode }}" class="chip-thumb" loading="lazy">
                             @endif
                             <span><strong>{{ $g->kode }}</strong> — {{ $g->nama }}</span>
                         </label>

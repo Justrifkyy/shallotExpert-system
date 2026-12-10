@@ -7,7 +7,7 @@
     <div class="card admin-form-card">
         <h2>Ubah Data Gejala ({{ $gejala->kode }})</h2>
 
-        <form method="POST" action="{{ route('admin.gejala.update', $gejala) }}">
+        <form method="POST" action="{{ route('admin.gejala.update', $gejala) }}" enctype="multipart/form-data">
             @csrf
             @method('PUT')
 
@@ -30,6 +30,18 @@
                 <input type="text" id="pertanyaan" name="pertanyaan" class="form-control"
                        value="{{ old('pertanyaan', $gejala->pertanyaan) }}" maxlength="200">
                 @error('pertanyaan') <p class="form-error">{{ $message }}</p> @enderror
+            </div>
+
+            <div class="form-group">
+                <label for="foto">Ganti Foto Gejala (Opsional — diunggah ke Cloudinary)</label>
+                @if ($gejala->foto_url)
+                    <div style="margin-bottom: 8px;">
+                        <img src="{{ $gejala->foto_url }}" alt="{{ $gejala->kode }}" class="result-disease-thumb" style="width: 84px; height: 84px;">
+                    </div>
+                @endif
+                <input type="file" id="foto" name="foto" class="form-control" accept="image/png,image/jpeg,image/webp">
+                <p class="form-helper">Biarkan kosong jika tidak ingin mengganti foto saat ini. Maksimal 5 MB.</p>
+                @error('foto') <p class="form-error">{{ $message }}</p> @enderror
             </div>
 
             <div class="form-actions">

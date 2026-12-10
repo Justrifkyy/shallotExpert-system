@@ -21,15 +21,12 @@
             </thead>
             <tbody>
                 @forelse ($gejala as $g)
-                    @php
-                        $fotoPath = $g->foto ?: (file_exists(public_path("images/{$g->kode}.webp")) ? "images/{$g->kode}.webp" : null);
-                    @endphp
                     <tr>
                         <td>{{ $loop->iteration }}</td>
                         <td><strong>{{ $g->kode }}</strong></td>
                         <td class="foto-cell">
-                            @if ($fotoPath)
-                                <img src="{{ asset($fotoPath) }}" alt="{{ $g->kode }}" class="admin-gejala-thumb" loading="lazy">
+                            @if ($g->foto_url)
+                                <img src="{{ $g->foto_url }}" alt="{{ $g->kode }}" class="admin-gejala-thumb" loading="lazy">
                             @else
                                 <span class="muted">—</span>
                             @endif

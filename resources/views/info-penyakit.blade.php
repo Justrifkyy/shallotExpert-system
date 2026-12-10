@@ -16,18 +16,7 @@
         </a>
     </div>
 
-    {{-- Kartu Visual 6 Penyakit Daun Bawang Merah (Memakai Foto Gejala Khas G1.png - G13.png) --}}
-    @php
-        $diseasePhotos = [
-            'P1' => 'images/G3.webp',
-            'P2' => 'images/G2.webp',
-            'P3' => 'images/G6.webp',
-            'P4' => 'images/G13.webp',
-            'P5' => 'images/G9.webp',
-            'P6' => 'images/G8.webp',
-        ];
-    @endphp
-
+    {{-- Kartu Visual 6 Penyakit Daun Bawang Merah (Mendukung Foto Upload Cloudinary & Default G1-G13) --}}
     @if ($penyakit->isNotEmpty())
         <section class="disease-catalog-grid">
             @foreach ($penyakit as $p)
@@ -38,14 +27,13 @@
                         ->filter()
                         ->unique('id')
                         ->values();
-                    $mainFoto = $diseasePhotos[$p->kode]
-                        ?? ($gejalaTerkait->first()?->foto ?: 'images/G1.webp');
+                    $mainFotoUrl = $p->foto_url;
                 @endphp
                 <article class="card disease-card">
                     <div class="disease-card-thumb">
-                        <img src="{{ asset($mainFoto) }}" alt="{{ $p->nama }}" loading="lazy"
+                        <img src="{{ $mainFotoUrl }}" alt="{{ $p->nama }}" loading="lazy"
                              class="zoomable-img"
-                             data-preview-src="{{ asset($mainFoto) }}"
+                             data-preview-src="{{ $mainFotoUrl }}"
                              data-preview-title="{{ $p->kode }} — {{ $p->nama }}"
                              data-preview-desc="{{ $p->nama_ilmiah ? $p->nama_ilmiah : '' }}">
                         <span class="disease-code-badge">{{ $p->kode }}</span>
@@ -70,17 +58,14 @@
                                 <strong>Gejala Khas Daun:</strong>
                                 <div class="symptom-mini-grid">
                                     @foreach ($gejalaTerkait->take(5) as $gt)
-                                        @php
-                                            $gFoto = $gt->foto ?: (file_exists(public_path("images/{$gt->kode}.webp")) ? "images/{$gt->kode}.webp" : null);
-                                        @endphp
-                                        @if ($gFoto)
+                                        @if ($gt->foto_url)
                                             <button type="button"
                                                     class="symptom-mini-pill zoomable-img"
                                                     title="{{ $gt->kode }}: {{ $gt->nama }}"
-                                                    data-preview-src="{{ asset($gFoto) }}"
+                                                    data-preview-src="{{ $gt->foto_url }}"
                                                     data-preview-title="{{ $gt->kode }} — {{ $gt->nama }}"
                                                     data-preview-desc="Terkait penyakit {{ $p->nama }}">
-                                                <img src="{{ asset($gFoto) }}" alt="{{ $gt->kode }}" loading="lazy">
+                                                <img src="{{ $gt->foto_url }}" alt="{{ $gt->kode }}" loading="lazy">
                                                 <span>{{ $gt->kode }}</span>
                                             </button>
                                         @endif
@@ -106,14 +91,11 @@
             </div>
             <div class="symptom-photo-gallery">
                 @foreach ($gejala as $g)
-                    @php
-                        $gFoto = $g->foto ?: (file_exists(public_path("images/{$g->kode}.webp")) ? "images/{$g->kode}.webp" : null);
-                    @endphp
                     <figure class="symptom-photo-card">
-                        @if ($gFoto)
-                            <img src="{{ asset($gFoto) }}" alt="{{ $g->kode }} - {{ $g->nama }}" loading="lazy"
+                        @if ($g->foto_url)
+                            <img src="{{ $g->foto_url }}" alt="{{ $g->kode }} - {{ $g->nama }}" loading="lazy"
                                  class="zoomable-img"
-                                 data-preview-src="{{ asset($gFoto) }}"
+                                 data-preview-src="{{ $g->foto_url }}"
                                  data-preview-title="{{ $g->kode }} — {{ $g->nama }}"
                                  data-preview-desc="{{ $g->pertanyaan ?? '' }}">
                         @endif

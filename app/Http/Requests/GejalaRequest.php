@@ -27,6 +27,7 @@ class GejalaRequest extends FormRequest
             ],
             'nama' => ['required', 'string', 'max:150'],
             'pertanyaan' => ['nullable', 'string', 'max:200'],
+            'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ];
     }
 
@@ -40,6 +41,9 @@ class GejalaRequest extends FormRequest
             'nama.required' => 'Nama gejala wajib diisi.',
             'nama.max' => 'Nama gejala maksimal 150 karakter.',
             'pertanyaan.max' => 'Kalimat pertanyaan maksimal 200 karakter.',
+            'foto.image' => 'File harus berupa gambar.',
+            'foto.mimes' => 'Format foto harus JPG, PNG, atau WEBP.',
+            'foto.max' => 'Ukuran foto maksimal 5 MB.',
         ];
     }
 }

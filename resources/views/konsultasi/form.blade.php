@@ -80,7 +80,7 @@
                                     ? number_format((float) $rawVal, 1, '.', '')
                                     : '';
                                 $currentLabel = $formattedVal !== '' ? ($levelLabels[$formattedVal] ?? null) : null;
-                                $fotoPath = $g->foto ?: (file_exists(public_path("images/{$g->kode}.webp")) ? "images/{$g->kode}.webp" : null);
+                                $fotoUrl = $g->foto_url;
                             @endphp
                             <tr class="row-gejala @if($isChecked) is-checked @endif"
                                 data-id="{{ $g->id }}"
@@ -89,14 +89,14 @@
                                 <td>{{ $loop->iteration }}</td>
                                 <td><strong>{{ $g->kode }}</strong></td>
                                 <td class="foto-cell">
-                                    @if ($fotoPath)
+                                    @if ($fotoUrl)
                                         <button type="button"
                                                 class="gejala-thumb-btn"
                                                 title="Perbesar foto {{ $g->kode }} - {{ $g->nama }}"
-                                                data-preview-src="{{ asset($fotoPath) }}"
+                                                data-preview-src="{{ $fotoUrl }}"
                                                 data-preview-title="{{ $g->kode }} — {{ $g->nama }}"
                                                 data-preview-desc="{{ $g->pertanyaan ?? '' }}">
-                                            <img src="{{ asset($fotoPath) }}" alt="Foto gejala {{ $g->kode }}: {{ $g->nama }}" loading="lazy">
+                                            <img src="{{ $fotoUrl }}" alt="Foto gejala {{ $g->kode }}: {{ $g->nama }}" loading="lazy">
                                         </button>
                                     @else
                                         <span class="muted">—</span>

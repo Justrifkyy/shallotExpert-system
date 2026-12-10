@@ -78,7 +78,7 @@ class KonsultasiController extends Controller
                 return [
                     'kode' => $d->gejala?->kode ?? '-',
                     'nama' => $d->gejala?->nama ?? '-',
-                    'foto' => $d->gejala?->foto,
+                    'foto_url' => $d->gejala?->foto_url,
                     'cf_user' => (float) $d->cf_user,
                     'label' => $levelMap[$key] ?? (string) $d->cf_user,
                 ];

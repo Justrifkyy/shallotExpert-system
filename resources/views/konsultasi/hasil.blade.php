@@ -21,21 +21,13 @@
         @php
             $persenUtama = number_format((float) $utama->persentase, (int) config('diagnosa.percent_decimals', 1), ',', '.');
             $widthUtama = min(100, max(0, (float) $utama->persentase));
-            $diseaseMainPhotos = [
-                'P1' => 'images/G3.webp',
-                'P2' => 'images/G2.webp',
-                'P3' => 'images/G6.webp',
-                'P4' => 'images/G13.webp',
-                'P5' => 'images/G9.webp',
-                'P6' => 'images/G8.webp',
-            ];
-            $fotoUtama = $diseaseMainPhotos[$utama->penyakit->kode] ?? 'images/G1.webp';
+            $fotoUtamaUrl = $utama->penyakit->foto_url;
         @endphp
 
         {{-- Kartu Penyakit Utama (Wireframe Gambar 18 + Foto Gejala Khas) --}}
         <section class="card result-main" aria-label="Penyakit utama terindikasi">
             <div class="result-main-left">
-                <img src="{{ asset($fotoUtama) }}" alt="{{ $utama->penyakit->nama }}" class="result-disease-thumb">
+                <img src="{{ $fotoUtamaUrl }}" alt="{{ $utama->penyakit->nama }}" class="result-disease-thumb">
                 <div>
                     <span class="pill-badge pill-brand" style="margin-bottom: 6px;">{{ $utama->penyakit->kode }}</span>
                     <div class="disease-name">{{ $utama->penyakit->nama }}</div>
@@ -119,12 +111,9 @@
             <h2>Gejala yang Dipilih</h2>
             <div class="gejala-chips">
                 @foreach ($gejalaDipilih as $g)
-                    @php
-                        $gFoto = $g['foto'] ?? (file_exists(public_path("images/{$g['kode']}.webp")) ? "images/{$g['kode']}.webp" : null);
-                    @endphp
                     <span class="gejala-chip">
-                        @if ($gFoto)
-                            <img src="{{ asset($gFoto) }}" alt="{{ $g['kode'] }}" class="chip-thumb" loading="lazy">
+                        @if (!empty($g['foto_url']))
+                            <img src="{{ $g['foto_url'] }}" alt="{{ $g['kode'] }}" class="chip-thumb" loading="lazy">
                         @endif
                         {{ $g['kode'] }} - {{ $g['nama'] }} ({{ $g['label'] }})
                     </span>

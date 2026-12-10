@@ -13,8 +13,9 @@
             <thead>
                 <tr>
                     <th style="width: 48px;">NO</th>
-                    <th style="width: 120px;">Kode Penyakit</th>
-                    <th style="width: 220px;">Nama Penyakit</th>
+                    <th style="width: 96px;">Kode</th>
+                    <th style="width: 78px;">Foto</th>
+                    <th style="width: 210px;">Nama Penyakit</th>
                     <th>Deskripsi Singkat</th>
                     <th style="width: 100px;">Aksi</th>
                 </tr>
@@ -24,6 +25,9 @@
                     <tr>
                         <td>{{ $loop->iteration }}</td>
                         <td><strong>{{ $p->kode }}</strong></td>
+                        <td class="foto-cell">
+                            <img src="{{ $p->foto_url }}" alt="{{ $p->nama }}" class="admin-gejala-thumb" loading="lazy">
+                        </td>
                         <td>
                             <strong>{{ $p->nama }}</strong>
                             @if ($p->nama_ilmiah)
@@ -49,7 +53,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="muted">Belum ada data.</td>
+                        <td colspan="6" class="muted">Belum ada data.</td>
                     </tr>
                 @endforelse
             </tbody>

@@ -7,7 +7,7 @@
     <div class="card admin-form-card">
         <h2>Tambah Data Gejala</h2>
 
-        <form method="POST" action="{{ route('admin.gejala.store') }}">
+        <form method="POST" action="{{ route('admin.gejala.store') }}" enctype="multipart/form-data">
             @csrf
 
             <div class="form-group">
@@ -30,6 +30,13 @@
                        value="{{ old('pertanyaan') }}" maxlength="200"
                        placeholder="Contoh: Apakah daun memiliki bercak berwarna ungu?">
                 @error('pertanyaan') <p class="form-error">{{ $message }}</p> @enderror
+            </div>
+
+            <div class="form-group">
+                <label for="foto">Foto Gejala (Opsional — diunggah ke Cloudinary)</label>
+                <input type="file" id="foto" name="foto" class="form-control" accept="image/png,image/jpeg,image/webp">
+                <p class="form-helper">Format JPG, PNG, atau WEBP. Maksimal 5 MB.</p>
+                @error('foto') <p class="form-error">{{ $message }}</p> @enderror
             </div>
 
             <div class="form-actions">

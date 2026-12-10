@@ -5,9 +5,15 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\PenyakitRequest;
 use App\Models\Penyakit;
+use App\Services\CloudinaryService;
+use Throwable;
 
 class PenyakitController extends Controller
 {
+    public function __construct(protected CloudinaryService $cloudinary)
+    {
+    }
+
     public function index()
     {
         return view('admin.penyakit.index', [
@@ -28,7 +34,17 @@ class PenyakitController extends Controller
 
     public function store(PenyakitRequest $request)
     {
-        Penyakit::create($request->validated());
+        $data = $request->safe()->except(['foto']);
+
+        if ($request->hasFile('foto')) {
+            try {
+                $data['foto'] = $this->cloudinary->uploadImage($request->file('foto'), 'penyakit');
+            } catch (Throwable $e) {
+                return back()->withInput()->withErrors(['foto' => $e->getMessage()]);
+            }
+        }
+
+        Penyakit::create($data);
 
         return redirect()
             ->route('admin.penyakit.index')
@@ -44,7 +60,17 @@ class PenyakitController extends Controller
 
     public function update(PenyakitRequest $request, Penyakit $penyakit)
     {
-        $penyakit->update($request->validated());
+        $data = $request->safe()->except(['foto']);
+
+        if ($request->hasFile('foto')) {
+            try {
+                $data['foto'] = $this->cloudinary->uploadImage($request->file('foto'), 'penyakit');
+            } catch (Throwable $e) {
+                return back()->withInput()->withErrors(['foto' => $e->getMessage()]);
+            }
+        }
+
+        $penyakit->update($data);
 
         return redirect()
             ->route('admin.penyakit.index')

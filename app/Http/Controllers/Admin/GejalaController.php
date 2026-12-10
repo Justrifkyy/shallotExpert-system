@@ -5,9 +5,15 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\GejalaRequest;
 use App\Models\Gejala;
+use App\Services\CloudinaryService;
+use Throwable;
 
 class GejalaController extends Controller
 {
+    public function __construct(protected CloudinaryService $cloudinary)
+    {
+    }
+
     public function index()
     {
         return view('admin.gejala.index', [
@@ -28,7 +34,17 @@ class GejalaController extends Controller
 
     public function store(GejalaRequest $request)
     {
-        Gejala::create($request->validated());
+        $data = $request->safe()->except(['foto']);
+
+        if ($request->hasFile('foto')) {
+            try {
+                $data['foto'] = $this->cloudinary->uploadImage($request->file('foto'), 'gejala');
+            } catch (Throwable $e) {
+                return back()->withInput()->withErrors(['foto' => $e->getMessage()]);
+            }
+        }
+
+        Gejala::create($data);
 
         return redirect()
             ->route('admin.gejala.index')
@@ -44,7 +60,17 @@ class GejalaController extends Controller
 
     public function update(GejalaRequest $request, Gejala $gejala)
     {
-        $gejala->update($request->validated());
+        $data = $request->safe()->except(['foto']);
+
+        if ($request->hasFile('foto')) {
+            try {
+                $data['foto'] = $this->cloudinary->uploadImage($request->file('foto'), 'gejala');
+            } catch (Throwable $e) {
+                return back()->withInput()->withErrors(['foto' => $e->getMessage()]);
+            }
+        }
+
+        $gejala->update($data);
 
         return redirect()
             ->route('admin.gejala.index')

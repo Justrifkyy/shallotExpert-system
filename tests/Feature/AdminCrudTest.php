@@ -327,4 +327,37 @@ class AdminCrudTest extends TestCase
 
         $this->assertTrue($r1->fresh()->is_active);
     }
+
+    public function test_upload_foto_gejala_dan_penyakit_via_cloudinary_api(): void
+    {
+        config([
+            'services.cloudinary.cloud_name' => 'demo-cloud',
+            'services.cloudinary.api_key' => '123456',
+            'services.cloudinary.api_secret' => 'rahasia',
+            'services.cloudinary.folder' => 'sistem-pakar-bawang',
+        ]);
+
+        \Illuminate\Support\Facades\Http::fake([
+            'https://api.cloudinary.com/v1_1/demo-cloud/image/upload' => \Illuminate\Support\Facades\Http::response([
+                'secure_url' => 'https://res.cloudinary.com/demo-cloud/image/upload/v123/sistem-pakar-bawang/gejala/sample.webp',
+            ], 200),
+        ]);
+
+        $file = \Illuminate\Http\UploadedFile::fake()->image('bercak.png', 200, 200);
+        $g1 = Gejala::where('kode', 'G1')->firstOrFail();
+
+        $this->actingAs($this->admin)
+            ->put(route('admin.gejala.update', $g1), [
+                'kode' => 'G1',
+                'nama' => $g1->nama,
+                'pertanyaan' => $g1->pertanyaan,
+                'foto' => $file,
+            ])
+            ->assertRedirect(route('admin.gejala.index'))
+            ->assertSessionHas('status', 'Data berhasil diperbarui.');
+
+        $expectedUrl = 'https://res.cloudinary.com/demo-cloud/image/upload/f_auto,q_auto/v123/sistem-pakar-bawang/gejala/sample.webp';
+        $this->assertSame($expectedUrl, $g1->fresh()->foto);
+        $this->assertSame($expectedUrl, $g1->fresh()->foto_url);
+    }
 }
