@@ -1,0 +1,58 @@
+@extends('layouts.admin')
+
+@section('title', 'Data Penyakit | Admin Sistem Pakar')
+@section('judul', 'Data Penyakit')
+
+@section('content')
+    <div class="admin-toolbar">
+        <a href="{{ route('admin.penyakit.create') }}" class="btn btn-outline">+ Tambah Penyakit</a>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data">
+            <thead>
+                <tr>
+                    <th style="width: 48px;">NO</th>
+                    <th style="width: 120px;">Kode Penyakit</th>
+                    <th style="width: 220px;">Nama Penyakit</th>
+                    <th>Deskripsi Singkat</th>
+                    <th style="width: 100px;">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse ($penyakit as $p)
+                    <tr>
+                        <td>{{ $loop->iteration }}</td>
+                        <td><strong>{{ $p->kode }}</strong></td>
+                        <td>
+                            <strong>{{ $p->nama }}</strong>
+                            @if ($p->nama_ilmiah)
+                                <br><em class="muted">{{ $p->nama_ilmiah }}</em>
+                            @endif
+                        </td>
+                        <td>{{ $p->deskripsi ?: '—' }}</td>
+                        <td>
+                            <div class="action-group">
+                                <a href="{{ route('admin.penyakit.edit', $p) }}" class="icon-btn" title="Ubah {{ $p->nama }}" aria-label="Ubah {{ $p->nama }}">
+                                    <x-icon name="pencil" :size="16" />
+                                </a>
+                                <form method="POST" action="{{ route('admin.penyakit.destroy', $p) }}"
+                                      onsubmit="return confirm('Yakin ingin menghapus penyakit \'{{ addslashes($p->nama) }}\'? Tindakan ini tidak dapat dibatalkan.')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="icon-btn danger" title="Hapus {{ $p->nama }}" aria-label="Hapus {{ $p->nama }}">
+                                        <x-icon name="trash" :size="16" />
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="5" class="muted">Belum ada data.</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+@endsection

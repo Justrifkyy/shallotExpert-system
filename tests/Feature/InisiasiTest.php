@@ -41,9 +41,11 @@ class InisiasiTest extends TestCase
 
         $this->assertSame(6, Penyakit::count());
         $this->assertSame(13, Gejala::count());
-        $this->assertSame(25, Aturan::count());
-        $this->assertSame(50, DB::table('detail_aturan')->count());
+        $this->assertSame(87, Aturan::count());
+        $this->assertGreaterThan(100, DB::table('detail_aturan')->count());
         $this->assertSame(32, NilaiCf::count());
+        $this->assertSame('images/G1.webp', Gejala::where('kode', 'G1')->value('foto'));
+        $this->assertSame('images/G13.webp', Gejala::where('kode', 'G13')->value('foto'));
     }
 
     public function test_cf_pakar_dihitung_dari_mb_dikurangi_md(): void

@@ -1,5 +1,5 @@
 {
-  "_catatan": "Sumber: Tabel 1-6 proposal. mb=cf_pakar dan md=0 sementara sampai pakar memberi MB/MD asli. Kolom penyebab/deskripsi/solusi diisi pakar.",
+  "_catatan": "Sumber: Tabel 1-5 proposal & docs/File Rule.md (87 rule lengkap tanpa duplikat, dilengkapi bobot rule dan foto gejala G1.png-G13.png).",
   "penyakit": [
     {
       "kode": "P1",
@@ -54,329 +54,189 @@
     {
       "kode": "G1",
       "nama": "Bintik-bintik putih",
-      "pertanyaan": "Apakah pada daun terdapat bintik-bintik kecil berwarna putih?"
+      "pertanyaan": "Apakah pada daun terdapat bintik-bintik kecil berwarna putih?",
+      "foto": "images/G1.webp"
     },
     {
       "kode": "G2",
       "nama": "Bercak daun berwarna putih atau kelabu",
-      "pertanyaan": "Apakah daun memiliki bercak berwarna putih atau kelabu (abu-abu)?"
+      "pertanyaan": "Apakah daun memiliki bercak berwarna putih atau kelabu (abu-abu)?",
+      "foto": "images/G2.webp"
     },
     {
       "kode": "G3",
       "nama": "Bercak daun berwarna ungu",
-      "pertanyaan": "Apakah daun memiliki bercak berwarna ungu?"
+      "pertanyaan": "Apakah daun memiliki bercak berwarna ungu?",
+      "foto": "images/G3.webp"
     },
     {
       "kode": "G4",
       "nama": "Bercak hijau",
-      "pertanyaan": "Apakah daun memiliki bercak berwarna hijau?"
+      "pertanyaan": "Apakah daun memiliki bercak berwarna hijau?",
+      "foto": "images/G4.webp"
     },
     {
       "kode": "G5",
       "nama": "Bercak merah keunguan",
-      "pertanyaan": "Apakah daun memiliki bercak berwarna merah keunguan?"
+      "pertanyaan": "Apakah daun memiliki bercak berwarna merah keunguan?",
+      "foto": "images/G5.webp"
     },
     {
       "kode": "G6",
       "nama": "Bercak daun berwarna coklat",
-      "pertanyaan": "Apakah daun memiliki bercak berwarna coklat?"
+      "pertanyaan": "Apakah daun memiliki bercak berwarna coklat?",
+      "foto": "images/G6.webp"
     },
     {
       "kode": "G7",
       "nama": "Bercak daun berwarna putih",
-      "pertanyaan": "Apakah daun memiliki bercak berwarna putih?"
+      "pertanyaan": "Apakah daun memiliki bercak berwarna putih?",
+      "foto": "images/G7.webp"
     },
     {
       "kode": "G8",
       "nama": "Bercak daun putih kekuningan",
-      "pertanyaan": "Apakah daun memiliki bercak berwarna putih kekuningan?"
+      "pertanyaan": "Apakah daun memiliki bercak berwarna putih kekuningan?",
+      "foto": "images/G8.webp"
     },
     {
       "kode": "G9",
       "nama": "Daun menguning",
-      "pertanyaan": "Apakah daun tampak menguning?"
+      "pertanyaan": "Apakah daun tampak menguning?",
+      "foto": "images/G9.webp"
     },
     {
       "kode": "G10",
       "nama": "Layu",
-      "pertanyaan": "Apakah daun atau tanaman tampak layu?"
+      "pertanyaan": "Apakah daun atau tanaman tampak layu?",
+      "foto": "images/G10.webp"
     },
     {
       "kode": "G11",
       "nama": "Daun coklat/putih",
-      "pertanyaan": "Apakah daun (bukan hanya bercak) berubah menjadi coklat atau putih?"
+      "pertanyaan": "Apakah daun (bukan hanya bercak) berubah menjadi coklat atau putih?",
+      "foto": "images/G11.webp"
     },
     {
       "kode": "G12",
       "nama": "Daun belang hijau pucat/kuning",
-      "pertanyaan": "Apakah daun belang-belang berwarna hijau pucat atau kuning?"
+      "pertanyaan": "Apakah daun belang-belang berwarna hijau pucat atau kuning?",
+      "foto": "images/G12.webp"
     },
     {
       "kode": "G13",
       "nama": "Daun kering",
-      "pertanyaan": "Apakah daun tampak kering?"
+      "pertanyaan": "Apakah daun tampak kering?",
+      "foto": "images/G13.webp"
     }
   ],
   "nilai_cf": {
-    "G1": {
-      "P1": 0.4,
-      "P6": 0.6
-    },
-    "G2": {
-      "P1": 0.2,
-      "P2": 0.8
-    },
-    "G3": {
-      "P1": 0.8,
-      "P2": 0.2
-    },
-    "G4": {
-      "P1": 0.2,
-      "P2": 0.2,
-      "P3": 0.2
-    },
-    "G5": {
-      "P1": 0.6,
-      "P2": 0.2
-    },
-    "G6": {
-      "P3": 0.8,
-      "P6": 0.6
-    },
-    "G7": {
-      "P1": 0.2,
-      "P3": 0.2
-    },
-    "G8": {
-      "P3": 0.6,
-      "P6": 0.8
-    },
-    "G9": {
-      "P1": 0.2,
-      "P2": 0.6,
-      "P5": 0.2
-    },
-    "G10": {
-      "P2": 0.2,
-      "P3": 0.2,
-      "P4": 0.4,
-      "P5": 0.2
-    },
-    "G11": {
-      "P3": 0.2,
-      "P4": 0.2
-    },
-    "G12": {
-      "P2": 0.8,
-      "P3": 0.4,
-      "P6": 0.2
-    },
-    "G13": {
-      "P1": 0.6,
-      "P2": 0.2,
-      "P4": 0.2
-    }
+    "G1": { "P1": 0.4, "P6": 0.6 },
+    "G2": { "P1": 0.2, "P2": 0.8 },
+    "G3": { "P1": 0.8, "P2": 0.2 },
+    "G4": { "P1": 0.2, "P2": 0.2, "P3": 0.2 },
+    "G5": { "P1": 0.6, "P2": 0.2 },
+    "G6": { "P3": 0.8, "P6": 0.6 },
+    "G7": { "P1": 0.2, "P3": 0.2 },
+    "G8": { "P3": 0.6, "P6": 0.8 },
+    "G9": { "P1": 0.2, "P2": 0.6, "P5": 0.2 },
+    "G10": { "P2": 0.2, "P3": 0.2, "P4": 0.4, "P5": 0.2 },
+    "G11": { "P3": 0.2, "P4": 0.2 },
+    "G12": { "P2": 0.8, "P3": 0.4, "P6": 0.2 },
+    "G13": { "P1": 0.6, "P2": 0.2, "P4": 0.2 }
   },
   "rules": [
-    {
-      "kode": "R1",
-      "if": [
-        "G3",
-        "G1"
-      ],
-      "then": "P1"
-    },
-    {
-      "kode": "R2",
-      "if": [
-        "G3",
-        "G13"
-      ],
-      "then": "P1"
-    },
-    {
-      "kode": "R3",
-      "if": [
-        "G3",
-        "G5"
-      ],
-      "then": "P1"
-    },
-    {
-      "kode": "R4",
-      "if": [
-        "G3",
-        "G2"
-      ],
-      "then": "P1"
-    },
-    {
-      "kode": "R5",
-      "if": [
-        "G3",
-        "G4"
-      ],
-      "then": "P1"
-    },
-    {
-      "kode": "R6",
-      "if": [
-        "G3",
-        "G7"
-      ],
-      "then": "P1"
-    },
-    {
-      "kode": "R7",
-      "if": [
-        "G3",
-        "G2"
-      ],
-      "then": "P2"
-    },
-    {
-      "kode": "R8",
-      "if": [
-        "G3",
-        "G12"
-      ],
-      "then": "P2"
-    },
-    {
-      "kode": "R9",
-      "if": [
-        "G3",
-        "G9"
-      ],
-      "then": "P2"
-    },
-    {
-      "kode": "R10",
-      "if": [
-        "G3",
-        "G4"
-      ],
-      "then": "P2"
-    },
-    {
-      "kode": "R11",
-      "if": [
-        "G3",
-        "G5"
-      ],
-      "then": "P2"
-    },
-    {
-      "kode": "R12",
-      "if": [
-        "G3",
-        "G10"
-      ],
-      "then": "P2"
-    },
-    {
-      "kode": "R13",
-      "if": [
-        "G3",
-        "G13"
-      ],
-      "then": "P2"
-    },
-    {
-      "kode": "R14",
-      "if": [
-        "G6",
-        "G7"
-      ],
-      "then": "P3"
-    },
-    {
-      "kode": "R15",
-      "if": [
-        "G6",
-        "G12"
-      ],
-      "then": "P3"
-    },
-    {
-      "kode": "R16",
-      "if": [
-        "G6",
-        "G4"
-      ],
-      "then": "P3"
-    },
-    {
-      "kode": "R17",
-      "if": [
-        "G6",
-        "G8"
-      ],
-      "then": "P3"
-    },
-    {
-      "kode": "R18",
-      "if": [
-        "G6",
-        "G10"
-      ],
-      "then": "P3"
-    },
-    {
-      "kode": "R19",
-      "if": [
-        "G6",
-        "G11"
-      ],
-      "then": "P3"
-    },
-    {
-      "kode": "R20",
-      "if": [
-        "G10",
-        "G11"
-      ],
-      "then": "P4"
-    },
-    {
-      "kode": "R21",
-      "if": [
-        "G10",
-        "G13"
-      ],
-      "then": "P4"
-    },
-    {
-      "kode": "R22",
-      "if": [
-        "G9",
-        "G10"
-      ],
-      "then": "P5"
-    },
-    {
-      "kode": "R23",
-      "if": [
-        "G6",
-        "G8"
-      ],
-      "then": "P6"
-    },
-    {
-      "kode": "R24",
-      "if": [
-        "G6",
-        "G1"
-      ],
-      "then": "P6"
-    },
-    {
-      "kode": "R25",
-      "if": [
-        "G6",
-        "G12"
-      ],
-      "then": "P6"
-    }
+    { "kode": "R1", "if": ["G3", "G1"], "then": "P1", "bobot": 0.4 },
+    { "kode": "R2", "if": ["G3", "G13"], "then": "P1", "bobot": 0.6 },
+    { "kode": "R3", "if": ["G3", "G5"], "then": "P1", "bobot": 0.6 },
+    { "kode": "R4", "if": ["G3", "G2"], "then": "P1", "bobot": 0.6 },
+    { "kode": "R5", "if": ["G3", "G4"], "then": "P1", "bobot": 0.6 },
+    { "kode": "R6", "if": ["G3", "G7"], "then": "P1", "bobot": 0.6 },
+    { "kode": "R7", "if": ["G3", "G1", "G13"], "then": "P1", "bobot": 0.8 },
+    { "kode": "R8", "if": ["G3", "G1", "G5"], "then": "P1", "bobot": 0.8 },
+    { "kode": "R9", "if": ["G3", "G1", "G2"], "then": "P1", "bobot": 0.8 },
+    { "kode": "R10", "if": ["G3", "G1", "G4"], "then": "P1", "bobot": 0.8 },
+    { "kode": "R11", "if": ["G3", "G1", "G7"], "then": "P1", "bobot": 0.8 },
+    { "kode": "R12", "if": ["G3", "G1", "G9"], "then": "P1", "bobot": 0.8 },
+    { "kode": "R13", "if": ["G3", "G1", "G13", "G5"], "then": "P1", "bobot": 0.8 },
+    { "kode": "R14", "if": ["G3", "G1", "G13", "G2"], "then": "P1", "bobot": 0.8 },
+    { "kode": "R15", "if": ["G3", "G1", "G5", "G4"], "then": "P1", "bobot": 0.8 },
+    { "kode": "R16", "if": ["G3", "G1", "G13", "G7"], "then": "P1", "bobot": 0.8 },
+    { "kode": "R17", "if": ["G3", "G1", "G13", "G9"], "then": "P1", "bobot": 0.8 },
+    { "kode": "R18", "if": ["G3", "G1", "G13", "G5", "G2"], "then": "P1", "bobot": 0.9 },
+    { "kode": "R19", "if": ["G3", "G1", "G13", "G5", "G4"], "then": "P1", "bobot": 0.9 },
+    { "kode": "R20", "if": ["G3", "G1", "G13", "G5", "G7"], "then": "P1", "bobot": 0.9 },
+    { "kode": "R21", "if": ["G3", "G1", "G13", "G5", "G9"], "then": "P1", "bobot": 0.9 },
+    { "kode": "R22", "if": ["G3", "G1", "G13", "G5", "G2", "G4"], "then": "P1", "bobot": 0.9 },
+    { "kode": "R23", "if": ["G3", "G1", "G13", "G5", "G2", "G7"], "then": "P1", "bobot": 0.9 },
+    { "kode": "R24", "if": ["G3", "G1", "G13", "G5", "G2", "G9"], "then": "P1", "bobot": 0.9 },
+    { "kode": "R25", "if": ["G3", "G1", "G13", "G5", "G2", "G4", "G7"], "then": "P1", "bobot": 0.9 },
+    { "kode": "R26", "if": ["G3", "G1", "G13", "G5", "G2", "G4", "G9"], "then": "P1", "bobot": 0.9 },
+    { "kode": "R27", "if": ["G3", "G1", "G13", "G5", "G2", "G4", "G7", "G9"], "then": "P1", "bobot": 1.0 },
+    { "kode": "R28", "if": ["G3"], "then": "P1", "bobot": 0.4 },
+
+    { "kode": "R29", "if": ["G3", "G2"], "then": "P2", "bobot": 0.6 },
+    { "kode": "R30", "if": ["G3", "G12"], "then": "P2", "bobot": 0.6 },
+    { "kode": "R31", "if": ["G3", "G9"], "then": "P2", "bobot": 0.6 },
+    { "kode": "R32", "if": ["G3", "G4"], "then": "P2", "bobot": 0.6 },
+    { "kode": "R33", "if": ["G3", "G5"], "then": "P2", "bobot": 0.6 },
+    { "kode": "R34", "if": ["G3", "G10"], "then": "P2", "bobot": 0.6 },
+    { "kode": "R35", "if": ["G3", "G13"], "then": "P2", "bobot": 0.6 },
+    { "kode": "R36", "if": ["G3", "G2", "G12"], "then": "P2", "bobot": 0.8 },
+    { "kode": "R37", "if": ["G3", "G2", "G9"], "then": "P2", "bobot": 0.8 },
+    { "kode": "R38", "if": ["G3", "G2", "G4"], "then": "P2", "bobot": 0.8 },
+    { "kode": "R39", "if": ["G3", "G2", "G5"], "then": "P2", "bobot": 0.8 },
+    { "kode": "R40", "if": ["G3", "G2", "G10"], "then": "P2", "bobot": 0.8 },
+    { "kode": "R41", "if": ["G3", "G2", "G13"], "then": "P2", "bobot": 0.8 },
+    { "kode": "R42", "if": ["G3", "G2", "G12", "G9"], "then": "P2", "bobot": 0.8 },
+    { "kode": "R43", "if": ["G3", "G2", "G12", "G4"], "then": "P2", "bobot": 0.8 },
+    { "kode": "R44", "if": ["G3", "G2", "G12", "G5"], "then": "P2", "bobot": 0.8 },
+    { "kode": "R45", "if": ["G3", "G2", "G12", "G10"], "then": "P2", "bobot": 0.8 },
+    { "kode": "R46", "if": ["G3", "G2", "G12", "G13"], "then": "P2", "bobot": 0.8 },
+    { "kode": "R47", "if": ["G3", "G2", "G12", "G9", "G4"], "then": "P2", "bobot": 0.9 },
+    { "kode": "R48", "if": ["G3", "G2", "G12", "G9", "G5"], "then": "P2", "bobot": 0.9 },
+    { "kode": "R49", "if": ["G3", "G2", "G12", "G9", "G10"], "then": "P2", "bobot": 0.9 },
+    { "kode": "R50", "if": ["G3", "G2", "G12", "G9", "G13"], "then": "P2", "bobot": 0.9 },
+    { "kode": "R51", "if": ["G3", "G2", "G12", "G9", "G4", "G5"], "then": "P2", "bobot": 0.9 },
+    { "kode": "R52", "if": ["G3", "G2", "G12", "G9", "G4", "G10"], "then": "P2", "bobot": 0.9 },
+    { "kode": "R53", "if": ["G3", "G2", "G12", "G9", "G4", "G13"], "then": "P2", "bobot": 0.9 },
+    { "kode": "R54", "if": ["G3", "G2", "G12", "G9", "G4", "G5", "G10"], "then": "P2", "bobot": 0.9 },
+    { "kode": "R55", "if": ["G3", "G2", "G12", "G9", "G4", "G5", "G13"], "then": "P2", "bobot": 0.9 },
+    { "kode": "R56", "if": ["G3", "G2", "G12", "G9", "G4", "G5", "G10", "G13"], "then": "P2", "bobot": 1.0 },
+
+    { "kode": "R57", "if": ["G6", "G7"], "then": "P3", "bobot": 0.6 },
+    { "kode": "R58", "if": ["G6", "G12"], "then": "P3", "bobot": 0.6 },
+    { "kode": "R59", "if": ["G6", "G4"], "then": "P3", "bobot": 0.6 },
+    { "kode": "R60", "if": ["G6", "G8"], "then": "P3", "bobot": 0.6 },
+    { "kode": "R61", "if": ["G6", "G10"], "then": "P3", "bobot": 0.6 },
+    { "kode": "R62", "if": ["G6", "G11"], "then": "P3", "bobot": 0.6 },
+    { "kode": "R63", "if": ["G6", "G7", "G12"], "then": "P3", "bobot": 0.8 },
+    { "kode": "R64", "if": ["G6", "G7", "G4"], "then": "P3", "bobot": 0.8 },
+    { "kode": "R65", "if": ["G6", "G7", "G8"], "then": "P3", "bobot": 0.8 },
+    { "kode": "R66", "if": ["G6", "G7", "G10"], "then": "P3", "bobot": 0.8 },
+    { "kode": "R67", "if": ["G6", "G7", "G11"], "then": "P3", "bobot": 0.8 },
+    { "kode": "R68", "if": ["G6", "G7", "G12", "G4"], "then": "P3", "bobot": 0.8 },
+    { "kode": "R69", "if": ["G6", "G7", "G12", "G8"], "then": "P3", "bobot": 0.8 },
+    { "kode": "R70", "if": ["G6", "G7", "G12", "G10"], "then": "P3", "bobot": 0.8 },
+    { "kode": "R71", "if": ["G6", "G7", "G12", "G11"], "then": "P3", "bobot": 0.8 },
+    { "kode": "R72", "if": ["G6", "G7", "G12", "G4", "G8"], "then": "P3", "bobot": 0.9 },
+    { "kode": "R73", "if": ["G6", "G7", "G12", "G4", "G10"], "then": "P3", "bobot": 0.9 },
+    { "kode": "R74", "if": ["G6", "G7", "G12", "G4", "G11"], "then": "P3", "bobot": 0.9 },
+    { "kode": "R75", "if": ["G6", "G7", "G12", "G4", "G8", "G10"], "then": "P3", "bobot": 0.9 },
+    { "kode": "R76", "if": ["G6", "G7", "G12", "G4", "G8", "G11"], "then": "P3", "bobot": 0.9 },
+    { "kode": "R77", "if": ["G6", "G7", "G12", "G4", "G8", "G10", "G11"], "then": "P3", "bobot": 1.0 },
+
+    { "kode": "R78", "if": ["G10", "G11"], "then": "P4", "bobot": 0.6 },
+    { "kode": "R79", "if": ["G10", "G13"], "then": "P4", "bobot": 0.6 },
+    { "kode": "R80", "if": ["G10", "G11", "G13"], "then": "P4", "bobot": 0.8 },
+
+    { "kode": "R81", "if": ["G9", "G10"], "then": "P5", "bobot": 0.6 },
+
+    { "kode": "R82", "if": ["G6", "G8"], "then": "P6", "bobot": 0.6 },
+    { "kode": "R83", "if": ["G6", "G1"], "then": "P6", "bobot": 0.6 },
+    { "kode": "R84", "if": ["G6", "G12"], "then": "P6", "bobot": 0.6 },
+    { "kode": "R85", "if": ["G6", "G8", "G1"], "then": "P6", "bobot": 0.8 },
+    { "kode": "R86", "if": ["G6", "G8", "G12"], "then": "P6", "bobot": 0.8 },
+    { "kode": "R87", "if": ["G6", "G8", "G1", "G12"], "then": "P6", "bobot": 0.9 }
   ]
 }

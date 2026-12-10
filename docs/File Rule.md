@@ -1,0 +1,130 @@
+Tabel di bawah merupakan rule base inti yang terdiri dari 30 rule hasil reduksi dari 87 rule lengkap. Proses reduksi dilakukan dengan mengidentifikasi kombinasi gejala utama (primary symptom) dan gejala pendukung (supporting symptom) yang paling representatif untuk masing-masing penyakit. Rule inti ini digunakan sebagai dasar perancangan knowledge base sistem pakar dan mencerminkan pola gejala yang paling khas dalam membedakan satu penyakit dengan penyakit lainnya.
+
+| Rule | Isi | Bobot |
+| :---: | ----- | :---: |
+| R1 | IF G3 AND G5 THEN P1 | 0,6 |
+| R2 | IF G3 AND G13 THEN P1 | 0,6 |
+| R3 | IF G3 AND G5 AND G13 THEN P1 | 0,8 |
+| R4 | IF G3 AND G1 THEN P1 | 0,4 |
+| R5 | IF G3 AND G2 AND G7 THEN P1 | 0,6 |
+| R6 | IF G3 AND G4 AND G9 THEN P1 | 0,8 |
+| R7 | IF G5 AND G13 THEN P1 | 0,4 |
+| R8 | IF G2 AND G9 THEN P2 | 0,6 |
+| R9 | IF G2 AND G12 THEN P2 | 0,6 |
+| R10 | IF G9 AND G12 THEN P2 | 0,6 |
+| R11 | IF G2 AND G9 AND G12 THEN P2 | 0,8 |
+| R12 | IF G2 AND G12 AND G3 THEN P2 | 0,8 |
+| R13 | IF G2 AND G12 AND G4 THEN P2 | 0,8 |
+| R14 | IF G2 AND G12 AND G5 THEN P2 | 0,8 |
+| R15 | IF G2 AND G12 AND G10 THEN P2 | 0,8 |
+| R16 | IF G2 AND G12 AND G13 THEN P2 | 0,8 |
+| R17 | IF G6 AND G8 AND G4 THEN P3 | 0,8 |
+| R18 | IF G6 AND G11 THEN P3 | 0,6 |
+| R19 | IF G8 AND G11 THEN P3 | 0,6 |
+| R20 | IF G6 AND G7 THEN P3 | 0,6 |
+| R21 | IF G8 AND G7 THEN P3 | 0,6 |
+| R22 | IF G6 AND G8 AND G10 THEN P3 | 0,8 |
+| R23 | IF G6 AND G12 AND G4 THEN P3 | 0,8 |
+| R24 | IF G10 AND G11 AND G13 THEN P4 | 0,8 |
+| R25 | IF G9 AND G10 THEN P5 | 0,6 |
+| R26 | IF G8 AND G1 THEN P6 | 0,6 |
+| R27 | IF G6 AND G1 THEN P6 | 0,6 |
+| R28 | IF G8 AND G1 AND G6 THEN P6 | 0,8 |
+| R29 | IF G1 AND G6 AND G12 THEN P6 | 0,8 |
+| R30 | IF G8 AND G1 AND G12 THEN P6 | 0,8 |
+
+Tabel di atas merupakan rule base lengkap yang terdiri dari 87 rule hasil wawancara dengan pakar. Rule lengkap ini mencakup seluruh kemungkinan kombinasi gejala untuk setiap penyakit tanaman bawang merah. Seluruh 87 rule diimplementasikan ke dalam sistem pakar sehingga sistem mampu melakukan inferensi terhadap berbagai kombinasi gejala yang mungkin ditemukan petani di lapangan. 
+
+| Rule | Keterangan |
+| ----- | ----- |
+| 1 | IF G3 AND G1 THEN P1 |
+| 2 | IF G3 AND G13 THEN P1 |
+| 3 | IF G3 AND G5 THEN P1 |
+| 4 | IF G3 AND G2 THEN P1 |
+| 5 | IF G3 AND G4 THEN P1 |
+| 6 | IF G3 AND G7 THEN P1 |
+| 7 | IF G3 AND G7 THEN P1 |
+| 8 | IF G3 AND G1 AND G13 THEN P1 |
+| 9 | IF G3 AND G1 AND G5 THEN P1 |
+| 10 | IF G3 AND G1 AND G2 THEN P1 |
+| 11 | IF G3 AND G1 AND G4 THEN P1 |
+| 12 | IF G3 AND G1 AND G7 THEN P1 |
+| 13 | IF G3 AND G1 AND G9 THEN P1 |
+| 14 | IF G3 AND G1 AND G13 AND G5 THEN P1 |
+| 15 | IF G3 AND G1 AND G13 AND G2 THEN P1 |
+| 16 | IF G3 AND G1 AND G5 AND G4 THEN P1 |
+| 17 | IF G3 AND G1 AND G13 AND G7 THEN P1 |
+| 18 | IF G3 AND G1 AND G13 AND G9 THEN P1 |
+| 19 | IF G3 AND G1 AND G13 AND G5 AND G2 THEN P1 |
+| 20 | IF G3 AND G1 AND G13 AND G5 AND G4 THEN P1 |
+| 21 | IF G3 AND G1 AND G13 AND G5 AND G7 THEN P1 |
+| 22 | IF G3 AND G1 AND G13 AND G5 AND G9 THEN P1 |
+| 23 | IF G3 AND G1 AND G13 AND G5 AND G2 AND G4 THEN P1 |
+| 24 | IF G3 AND G1 AND G13 AND G5 AND G2 AND G7 THEN P1 |
+| 25 | IF G3 AND G1 AND G13 AND G5 AND G2 AND G9 THEN P1 |
+| 26 | IF G3 AND G1 AND G13 AND G5 AND G2 AND G4 AND G7 THEN P1 |
+| 27 | IF G3 AND G1 AND G13 AND G5 AND G2 AND G4 AND G9 THEN P1 |
+| 28 | IF G3 AND G1 AND G13 AND G5 AND G2 AND G4 AND G7 AND G9 THEN P1 |
+| 29 | IF G3 THEN P1 |
+| 29 | IF G3 AND G2 THEN P2 |
+| 30 | IF G3 AND G12 THEN P2 |
+| 31 | IF G3 AND G9 THEN P2 |
+| 32 | IF G3 AND G4 THEN P2 |
+| 33 | IF G3 AND G5 THEN P2 |
+| 34 | IF G3 AND G10 THEN P2 |
+| 35 | IF G3 AND G13 THEN P2 |
+| 36 | IF G3 AND G2 AND G12 THEN P2 |
+| 37 | IF G3 AND G2 AND G9 THEN P2 |
+| 38 | IF G3 AND G2 AND G4 THEN P2 |
+| 39 | IF G3 AND G2 AND G5 THEN P2 |
+| 40 | IF G3 AND G2 AND G10 THEN P2 |
+| 41 | IF G3 AND G2 AND G13 THEN P2 |
+| 42 | IF G3 AND G2 AND G12  AND G9 THEN P2 |
+| 43 | IF G3 AND G2 AND G12  AND G4 THEN P2 |
+| 44 | IF G3 AND G2 AND G12  AND G5 THEN P2 |
+| 45 | IF G3 AND G2 AND G12  AND G10 THEN P2 |
+| 46 | IF G3 AND G2 AND G12  AND G13 THEN P2 |
+| 47 | IF G3 AND G2 AND G12  AND G9 AND G4 THEN P2 |
+| 48 | IF G3 AND G2 AND G12  AND G9 AND G5 THEN P2 |
+| 49 | IF G3 AND G2 AND G12  AND G9 AND G10 THEN P2 |
+| 50 | IF G3 AND G2 AND G12  AND G9 AND G13 THEN P2 |
+| 51 | IF G3 AND G2 AND G12  AND G9 AND G4 AND G5 THEN P2 |
+| 52 | IF G3 AND G2 AND G12  AND G9 AND G4 AND G10 THEN P2 |
+| 53 | IF G3 AND G2 AND G12  AND G9 AND G4 AND G13 THEN P2 |
+| 54 | IF G3 AND G2 AND G12  AND G9 AND G4 AND G5 AND G10 THEN P2 |
+| 55 | IF G3 AND G2 AND G12  AND G9 AND G4 AND G5 AND G13 THEN P2 |
+| 56 | IF G3 AND G2 AND G12  AND G9 AND G4 AND G5 AND G10  AND G13 THEN P2 |
+| 57 | IF G6 AND G7 THEN P3 |
+| 58 | IF G6 AND G12 THEN P3 |
+| 59 | IF G6 AND G4 THEN P3 |
+| 60 | IF G6 AND G8 THEN P3 |
+| 61 | IF G6 AND G10 THEN P3 |
+| 62 | IF G6 AND G11 THEN P3 |
+| 63 | IF G6 AND G7 AND G12 THEN P3 |
+| 64 | IF G6 AND G7 AND G4 THEN P3 |
+| 65 | IF G6 AND G7 AND G8  THEN P3 |
+| 66 | IF G6 AND G7 AND G10 THEN P3 |
+| 67 | IF G6 AND G7 AND G11 THEN P3 |
+| 68 | IF G6 AND G7 AND G12 AND G4 THEN P3 |
+| 69 | IF G6 AND G7 AND G12 AND G8 THEN P3 |
+| 70 | IF G6 AND G7 AND G12 AND G10 THEN P3 |
+| 71 | IF G6 AND G7 AND G12 AND G11 THEN P3 |
+| 72 | IF G6 AND G7 AND G12 AND G4 AND G8 THEN P3 |
+| 73 | IF G6 AND G7 AND G12 AND G4 AND G10 THEN P3 |
+| 74 | IF G6 AND G7 AND G12 AND G4 AND G11 THEN P3 |
+| 75 | IF G6 AND G7 AND G12 AND G4 AND G8 AND G10 THEN P3 |
+| 76 | IF G6 AND G7 AND G12 AND G4 AND G8 AND G11 THEN P3 |
+| 77 | IF G6 AND G7 AND G12 AND G4 AND G8 AND G10 AND G11 THEN P3 |
+| 78 | IF G10 AND G11 THEN P4 |
+| 79 | IF G10 AND G13 THEN P4 |
+| 80 | IF G10 AND G11 AND G13 THEN P4 |
+| 81 | IF G9 AND G10 THEN P5 |
+| 82 | IF G6 AND G8 THEN P6 |
+| 83 | IF G6 AND G1 THEN P6 |
+| 84 | IF G6 AND G12 THEN P6 |
+| 85 | IF G6 AND G8 AND G1 THEN P6 |
+| 86 | IF G6 AND G8 AND G12 THEN P6 |
+| 87 | IF G6 AND G8 AND G1 AND G12 THEN P6 |
+
+ 
+

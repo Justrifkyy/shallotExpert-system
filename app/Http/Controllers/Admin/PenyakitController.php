@@ -3,40 +3,67 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Requests\PenyakitRequest;
+use App\Models\Penyakit;
 
-/**
- * TODO: CRUD Data Penyakit. Lihat docs -> pages.data_penyakit dan forms.penyakit.
- */
 class PenyakitController extends Controller
 {
     public function index()
     {
-        abort(501, 'Halaman Data Penyakit belum diimplementasi.');
+        return view('admin.penyakit.index', [
+            'penyakit' => Penyakit::urut()->get(),
+        ]);
     }
 
     public function create()
     {
-        abort(501);
+        $maxNum = Penyakit::pluck('kode')
+            ->map(fn (string $k) => (int) preg_replace('/\D+/', '', $k))
+            ->max() ?? 0;
+
+        return view('admin.penyakit.create', [
+            'nextKode' => 'P'.($maxNum + 1),
+        ]);
     }
 
-    public function store(Request $request)
+    public function store(PenyakitRequest $request)
     {
-        abort(501);
+        Penyakit::create($request->validated());
+
+        return redirect()
+            ->route('admin.penyakit.index')
+            ->with('status', 'Data berhasil disimpan.');
     }
 
-    public function edit(string $id)
+    public function edit(Penyakit $penyakit)
     {
-        abort(501);
+        return view('admin.penyakit.edit', [
+            'penyakit' => $penyakit,
+        ]);
     }
 
-    public function update(Request $request, string $id)
+    public function update(PenyakitRequest $request, Penyakit $penyakit)
     {
-        abort(501);
+        $penyakit->update($request->validated());
+
+        return redirect()
+            ->route('admin.penyakit.index')
+            ->with('status', 'Data berhasil diperbarui.');
     }
 
-    public function destroy(string $id)
+    public function destroy(Penyakit $penyakit)
     {
-        abort(501);
+        if ($penyakit->hasilDiagnosis()->exists()) {
+            return redirect()
+                ->route('admin.penyakit.index')
+                ->with('error', 'Penyakit sudah dipakai pada riwayat konsultasi.');
+        }
+
+        $penyakit->delete();
+
+        return redirect()
+            ->route('admin.penyakit.index')
+            ->with('status', 'Data berhasil dihapus.');
     }
 }
+

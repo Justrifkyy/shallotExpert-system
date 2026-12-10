@@ -13,7 +13,7 @@ class Gejala extends Model
 
     protected $table = 'gejala';
 
-    protected $fillable = ['kode', 'nama', 'pertanyaan'];
+    protected $fillable = ['kode', 'nama', 'pertanyaan', 'foto'];
 
     public function aturan(): BelongsToMany
     {
@@ -23,5 +23,10 @@ class Gejala extends Model
     public function nilaiCf(): HasMany
     {
         return $this->hasMany(NilaiCf::class, 'gejala_id');
+    }
+
+    public function detailKonsultasi(): HasMany
+    {
+        return $this->hasMany(DetailKonsultasi::class, 'gejala_id');
     }
 }

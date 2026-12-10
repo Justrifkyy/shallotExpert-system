@@ -14,7 +14,15 @@ class Aturan extends Model
 
     protected $table = 'aturan';
 
-    protected $fillable = ['kode', 'penyakit_id'];
+    protected $fillable = ['kode', 'penyakit_id', 'bobot', 'is_active'];
+
+    protected function casts(): array
+    {
+        return [
+            'bobot' => 'float',
+            'is_active' => 'boolean',
+        ];
+    }
 
     public function penyakit(): BelongsTo
     {

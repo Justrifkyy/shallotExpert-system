@@ -41,6 +41,10 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', EnsureIsAdmin::class
 
     Route::resource('penyakit', PenyakitController::class)->except(['show']);
     Route::resource('gejala', GejalaController::class)->except(['show']);
+    Route::post('aturan/aktifkan-semua', [AturanController::class, 'aktifkanSemua'])->name('aturan.aktifkan-semua');
+    Route::post('aturan/reset-default', [AturanController::class, 'resetDefault'])->name('aturan.reset-default');
+    Route::patch('aturan/{aturan}/toggle', [AturanController::class, 'toggle'])->name('aturan.toggle');
+    Route::patch('aturan/{aturan}/bobot', [AturanController::class, 'updateBobot'])->name('aturan.bobot');
     Route::resource('aturan', AturanController::class)->except(['show']);
     Route::resource('nilai-cf', NilaiCfController::class)
         ->parameters(['nilai-cf' => 'gejala'])
