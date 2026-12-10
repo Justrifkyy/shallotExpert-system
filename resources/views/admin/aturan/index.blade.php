@@ -23,13 +23,22 @@
 
         <div class="rule-top-actions">
             @if ($totalNonaktif > 0)
-                <form method="POST" action="{{ route('admin.aturan.aktifkan-semua') }}">
+                <form method="POST" action="{{ route('admin.aturan.aktifkan-semua') }}"
+                      data-confirm
+                      data-confirm-type="success"
+                      data-confirm-title="Aktifkan Semua Aturan?"
+                      data-confirm-message="Seluruh aturan yang sedang nonaktif akan diaktifkan kembali dan langsung dipakai pada proses diagnosis."
+                      data-confirm-ok="Ya, Aktifkan Semua">
                     @csrf
                     <button type="submit" class="btn btn-outline">Aktifkan Semua</button>
                 </form>
             @endif
             <form method="POST" action="{{ route('admin.aturan.reset-default') }}"
-                  onsubmit="return confirm('Kembalikan daftar aturan ke 87 rule default dari basis pengetahuan? Rule tambahan di luar default akan dihapus.')">
+                  data-confirm
+                  data-confirm-type="danger"
+                  data-confirm-title="Reset ke 87 Rule Default?"
+                  data-confirm-message="Semua aturan akan dikembalikan ke 87 rule standar dari basis pengetahuan. Aturan tambahan di luar daftar default akan dihapus."
+                  data-confirm-ok="Ya, Reset Default">
                 @csrf
                 <button type="submit" class="btn btn-outline">Reset 87 Rule Default</button>
             </form>
@@ -121,7 +130,12 @@
                             </div>
                         </td>
                         <td style="text-align: center;">
-                            <form method="POST" action="{{ route('admin.aturan.bobot', $r) }}" class="inline-bobot-form">
+                            <form method="POST" action="{{ route('admin.aturan.bobot', $r) }}" class="inline-bobot-form"
+                                  data-confirm
+                                  data-confirm-type="warning"
+                                  data-confirm-title="Ubah Bobot Aturan {{ $r->kode }}?"
+                                  data-confirm-message="Perubahan bobot aturan {{ $r->kode }} ({{ $r->rumus }}) akan langsung memengaruhi perhitungan persentase Certainty Factor."
+                                  data-confirm-ok="Ya, Simpan Bobot">
                                 @csrf
                                 @method('PATCH')
                                 <input type="number" name="bobot" min="0.1" max="1" step="0.1"
@@ -132,7 +146,12 @@
                             </form>
                         </td>
                         <td style="text-align: center;">
-                            <form method="POST" action="{{ route('admin.aturan.toggle', $r) }}">
+                            <form method="POST" action="{{ route('admin.aturan.toggle', $r) }}"
+                                  data-confirm
+                                  data-confirm-type="{{ $r->is_active ? 'warning' : 'success' }}"
+                                  data-confirm-title="{{ $r->is_active ? 'Nonaktifkan' : 'Aktifkan' }} Aturan {{ $r->kode }}?"
+                                  data-confirm-message="Aturan {{ $r->kode }} ({{ $r->rumus }}) akan {{ $r->is_active ? 'dinonaktifkan dan tidak dipakai' : 'diaktifkan kembali dan dipakai' }} dalam inferensi Forward Chaining."
+                                  data-confirm-ok="Ya, {{ $r->is_active ? 'Nonaktifkan' : 'Aktifkan' }}">
                                 @csrf
                                 @method('PATCH')
                                 <button type="submit"
@@ -148,7 +167,11 @@
                                     <x-icon name="pencil" :size="16" />
                                 </a>
                                 <form method="POST" action="{{ route('admin.aturan.destroy', $r) }}"
-                                      onsubmit="return confirm('Yakin ingin menghapus aturan \'{{ $r->kode }} ({{ $r->rumus }})\'' + '? Tindakan ini tidak dapat dibatalkan.')">
+                                      data-confirm
+                                      data-confirm-type="danger"
+                                      data-confirm-title="Hapus Aturan {{ $r->kode }}?"
+                                      data-confirm-message="Yakin ingin menghapus aturan {{ $r->kode }} ({{ $r->rumus }})? Tindakan ini tidak dapat dibatalkan."
+                                      data-confirm-ok="Ya, Hapus">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="icon-btn danger" title="Hapus {{ $r->kode }}" aria-label="Hapus {{ $r->kode }}">

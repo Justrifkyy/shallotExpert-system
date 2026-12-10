@@ -7,7 +7,12 @@
     <div class="card admin-form-card">
         <h2>Tambah Data Penyakit</h2>
 
-        <form method="POST" action="{{ route('admin.penyakit.store') }}" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('admin.penyakit.store') }}" enctype="multipart/form-data"
+              data-confirm
+              data-confirm-type="success"
+              data-confirm-title="Simpan Data Penyakit Baru?"
+              data-confirm-message="Pastikan kode, nama penyakit, dan solusi penanganan sudah sesuai sebelum disimpan ke basis pengetahuan."
+              data-confirm-ok="Ya, Simpan">
             @csrf
 
             <div class="form-group">

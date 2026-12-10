@@ -7,7 +7,12 @@
     <div class="card admin-form-card">
         <h2>Tambah Data Gejala</h2>
 
-        <form method="POST" action="{{ route('admin.gejala.store') }}" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('admin.gejala.store') }}" enctype="multipart/form-data"
+              data-confirm
+              data-confirm-type="success"
+              data-confirm-title="Simpan Data Gejala Baru?"
+              data-confirm-message="Gejala baru akan ditambahkan ke daftar pilihan konsultasi petani."
+              data-confirm-ok="Ya, Simpan">
             @csrf
 
             <div class="form-group">

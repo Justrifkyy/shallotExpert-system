@@ -43,7 +43,11 @@
                                     <x-icon name="pencil" :size="16" />
                                 </a>
                                 <form method="POST" action="{{ route('admin.gejala.destroy', $g) }}"
-                                      onsubmit="return confirm('Yakin ingin menghapus gejala \'{{ addslashes($g->nama) }}\'? Tindakan ini tidak dapat dibatalkan.')">
+                                      data-confirm
+                                      data-confirm-type="danger"
+                                      data-confirm-title="Hapus Data Gejala?"
+                                      data-confirm-message="Yakin ingin menghapus gejala {{ $g->kode }} ({{ $g->nama }})? Tindakan ini tidak dapat dibatalkan."
+                                      data-confirm-ok="Ya, Hapus">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="icon-btn danger" title="Hapus {{ $g->nama }}" aria-label="Hapus {{ $g->nama }}">

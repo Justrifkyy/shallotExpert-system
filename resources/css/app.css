@@ -1651,6 +1651,174 @@ table.data tr.row-gejala.is-active { outline: 2px solid var(--border); outline-o
     .rule-filter-bar { grid-template-columns: 1fr; }
 }
 
+/* ---------- Custom Confirmation Modal & Rich Animated Toast Alerts ---------- */
+.confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 12, 28, 0.62);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+}
+.confirm-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+.confirm-card {
+    width: 100%;
+    max-width: 430px;
+    background: var(--surface);
+    border: 3px solid var(--border);
+    border-radius: 18px;
+    padding: 28px 24px 24px;
+    text-align: center;
+    box-shadow: 7px 7px 0 var(--border);
+    transform: translateY(14px) scale(0.95);
+    transition: transform .22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.confirm-overlay.open .confirm-card {
+    transform: translateY(0) scale(1);
+}
+.confirm-card.confirm-danger { border-top: 8px solid #be123c; }
+.confirm-card.confirm-warning { border-top: 8px solid #b45309; }
+.confirm-card.confirm-success { border-top: 8px solid #15803d; }
+
+.confirm-icon-wrap {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    border: 2.5px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 3px 3px 0 var(--border);
+}
+.confirm-icon-danger { background: #ffe4e6; color: #be123c; }
+.confirm-icon-warning { background: #fef3c7; color: #b45309; }
+.confirm-icon-success { background: #dcfce7; color: #15803d; }
+
+.confirm-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #2e1035;
+    margin-bottom: 8px;
+}
+.confirm-message {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin-bottom: 22px;
+}
+.confirm-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+.confirm-actions .btn { min-width: 125px; }
+.confirm-ok-danger { background: #be123c; color: #ffffff; }
+.confirm-ok-danger:hover { background: #9f1239; }
+.confirm-ok-warning { background: #b45309; color: #ffffff; }
+.confirm-ok-warning:hover { background: #92400e; }
+.confirm-ok-success { background: #15803d; color: #ffffff; }
+.confirm-ok-success:hover { background: #166534; }
+
+.toast-stack {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 95;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 380px;
+    width: calc(100vw - 36px);
+    pointer-events: none;
+}
+.toast-item {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 14px 16px;
+    background: var(--surface);
+    border: 2.5px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 4px 4px 0 var(--border);
+    pointer-events: auto;
+    animation: toastSlideIn .28s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity .24s ease, transform .24s ease;
+}
+.toast-item.is-hiding {
+    opacity: 0;
+    transform: translateX(24px);
+}
+.toast-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex: none;
+}
+.toast-success .toast-icon { background: #dcfce7; color: #15803d; }
+.toast-error .toast-icon { background: #ffe4e6; color: #be123c; }
+.toast-warning .toast-icon { background: #fef3c7; color: #b45309; }
+
+.toast-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 12.5px;
+}
+.toast-body strong { font-size: 13px; color: #2e1035; }
+.toast-body span { color: var(--text-muted); font-weight: 600; }
+.toast-close {
+    background: none;
+    border: 0;
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0 2px;
+}
+.toast-close:hover { color: var(--text); }
+.toast-bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 4px;
+    width: 100%;
+    transform-origin: left;
+    animation: toastProgress 4.5s linear forwards;
+}
+.toast-success .toast-bar { background: #15803d; }
+.toast-error .toast-bar { background: #be123c; }
+.toast-warning .toast-bar { background: #b45309; }
+
+@keyframes toastSlideIn {
+    from { opacity: 0; transform: translateX(30px) scale(0.96); }
+    to { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes toastProgress {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+
 /* ---------- Responsif (mobile-first untuk petani) ---------- */
 @media (max-width: 900px) {
     .hero-banner, .enrekang-showcase, .admin-hero-banner, .dashboard-bento, .footer-grid, .auth-split-shell {

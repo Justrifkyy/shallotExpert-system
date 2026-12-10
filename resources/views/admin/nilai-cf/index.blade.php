@@ -46,7 +46,11 @@
                                     <x-icon name="pencil" :size="16" />
                                 </a>
                                 <form method="POST" action="{{ route('admin.nilai-cf.destroy', $g) }}"
-                                      onsubmit="return confirm('Yakin ingin menghapus semua nilai CF untuk gejala \'{{ $g->kode }}\'? Tindakan ini tidak dapat dibatalkan.')">
+                                      data-confirm
+                                      data-confirm-type="danger"
+                                      data-confirm-title="Hapus Nilai CF {{ $g->kode }}?"
+                                      data-confirm-message="Yakin ingin menghapus seluruh relasi nilai MB & MD untuk gejala {{ $g->kode }} ({{ $g->nama }})? Tindakan ini tidak dapat dibatalkan."
+                                      data-confirm-ok="Ya, Hapus">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="icon-btn danger" title="Hapus Nilai CF {{ $g->kode }}" aria-label="Hapus Nilai CF {{ $g->kode }}">

@@ -48,7 +48,12 @@
                 <a href="{{ route('beranda') }}" target="_blank">
                     <x-icon name="arrow-right" :size="16" /> <span>Lihat Halaman Petani</span>
                 </a>
-                <form method="POST" action="{{ route('admin.logout') }}">
+                <form method="POST" action="{{ route('admin.logout') }}"
+                      data-confirm
+                      data-confirm-type="warning"
+                      data-confirm-title="Keluar dari Panel Admin?"
+                      data-confirm-message="Anda akan keluar dari sesi admin dan diarahkan kembali ke halaman login."
+                      data-confirm-ok="Ya, Keluar">
                     @csrf
                     <button type="submit" class="logout-btn"><x-icon name="log-out" :size="17" /> <span>Logout</span></button>
                 </form>
@@ -93,6 +98,58 @@
         </div>
     </div>
 
+    {{-- Global Custom Confirmation Modal --}}
+    <div class="confirm-overlay" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+        <div class="confirm-card" id="confirm-card">
+            <div class="confirm-icon-wrap" id="confirm-icon-wrap" aria-hidden="true">
+                <span id="confirm-icon-svg"></span>
+            </div>
+            <h3 class="confirm-title" id="confirm-title">Konfirmasi Tindakan</h3>
+            <p class="confirm-message" id="confirm-message">Apakah Anda yakin ingin melanjutkan tindakan ini?</p>
+            <div class="confirm-actions">
+                <button type="button" class="btn btn-outline" id="confirm-cancel">Batal</button>
+                <button type="button" class="btn" id="confirm-ok">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    {{-- Rich Animated Toast Stack --}}
+    <div class="toast-stack" id="toast-stack" aria-live="polite">
+        @if (session('status'))
+            <div class="toast-item toast-success" role="status">
+                <div class="toast-icon" aria-hidden="true">✓</div>
+                <div class="toast-body">
+                    <strong>Berhasil</strong>
+                    <span>{{ session('status') }}</span>
+                </div>
+                <button type="button" class="toast-close" aria-label="Tutup">&times;</button>
+                <div class="toast-bar"></div>
+            </div>
+        @endif
+        @if (session('error'))
+            <div class="toast-item toast-error" role="alert">
+                <div class="toast-icon" aria-hidden="true">!</div>
+                <div class="toast-body">
+                    <strong>Gagal</strong>
+                    <span>{{ session('error') }}</span>
+                </div>
+                <button type="button" class="toast-close" aria-label="Tutup">&times;</button>
+                <div class="toast-bar"></div>
+            </div>
+        @endif
+        @if (session('warning'))
+            <div class="toast-item toast-warning" role="status">
+                <div class="toast-icon" aria-hidden="true">⚠</div>
+                <div class="toast-body">
+                    <strong>Peringatan</strong>
+                    <span>{{ session('warning') }}</span>
+                </div>
+                <button type="button" class="toast-close" aria-label="Tutup">&times;</button>
+                <div class="toast-bar"></div>
+            </div>
+        @endif
+    </div>
+
     <script>
         function toggleAdminDrawer(open) {
             const sidebar = document.getElementById('sidebar');
@@ -101,15 +158,91 @@
             sidebar.classList.toggle('open', open);
             backdrop.classList.toggle('open', open);
         }
-    </script>
 
-    @if (session('status'))
-        <div class="toast" role="status">{{ session('status') }}</div>
-    @endif
-    @if (session('error'))
-        <div class="toast error" role="alert">{{ session('error') }}</div>
-    @endif
-    @if (session('warning'))
-        <div class="toast warning" role="status" style="top: {{ session('status') ? '64px' : '16px' }}">{{ session('warning') }}</div>
-    @endif
+        (function () {
+            // 1. Custom Confirmation Modal Handler untuk semua form [data-confirm]
+            const modal = document.getElementById('confirm-modal');
+            const card = document.getElementById('confirm-card');
+            const iconWrap = document.getElementById('confirm-icon-wrap');
+            const iconSvg = document.getElementById('confirm-icon-svg');
+            const titleEl = document.getElementById('confirm-title');
+            const msgEl = document.getElementById('confirm-message');
+            const cancelBtn = document.getElementById('confirm-cancel');
+            const okBtn = document.getElementById('confirm-ok');
+
+            const ICONS = {
+                danger: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>',
+                warning: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
+                success: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'
+            };
+
+            let pendingForm = null;
+
+            function openConfirm(form) {
+                const type = form.dataset.confirmType || 'warning';
+                titleEl.textContent = form.dataset.confirmTitle || 'Konfirmasi Tindakan';
+                msgEl.textContent = form.dataset.confirmMessage || 'Apakah Anda yakin ingin melanjutkan tindakan ini?';
+                okBtn.textContent = form.dataset.confirmOk || 'Ya, Lanjutkan';
+
+                card.className = 'confirm-card confirm-' + type;
+                iconWrap.className = 'confirm-icon-wrap confirm-icon-' + type;
+                iconSvg.innerHTML = ICONS[type] || ICONS.warning;
+                okBtn.className = 'btn confirm-ok-' + type;
+
+                pendingForm = form;
+                modal.classList.add('open');
+                okBtn.focus();
+            }
+
+            function closeConfirm() {
+                modal.classList.remove('open');
+                pendingForm = null;
+            }
+
+            document.addEventListener('submit', function (e) {
+                const form = e.target;
+                if (!(form instanceof HTMLFormElement) || !form.hasAttribute('data-confirm')) return;
+                if (form.dataset.confirmed === 'true') return;
+
+                // Biarkan validasi HTML5 berjalan terlebih dahulu sebelum modal tampil
+                if (typeof form.checkValidity === 'function' && !form.checkValidity()) {
+                    return;
+                }
+
+                e.preventDefault();
+                openConfirm(form);
+            });
+
+            if (okBtn) {
+                okBtn.addEventListener('click', function () {
+                    if (!pendingForm) return;
+                    const formToSubmit = pendingForm;
+                    formToSubmit.dataset.confirmed = 'true';
+                    closeConfirm();
+                    formToSubmit.submit();
+                });
+            }
+
+            if (cancelBtn) cancelBtn.addEventListener('click', closeConfirm);
+            if (modal) {
+                modal.addEventListener('click', function (e) {
+                    if (e.target === modal) closeConfirm();
+                });
+            }
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && modal && modal.classList.contains('open')) closeConfirm();
+            });
+
+            // 2. Rich Toast Auto-Dismiss
+            document.querySelectorAll('#toast-stack .toast-item').forEach(toast => {
+                const closeBtn = toast.querySelector('.toast-close');
+                const dismiss = () => {
+                    toast.classList.add('is-hiding');
+                    setTimeout(() => toast.remove(), 260);
+                };
+                if (closeBtn) closeBtn.addEventListener('click', dismiss);
+                setTimeout(dismiss, 4500);
+            });
+        })();
+    </script>
 @endsection

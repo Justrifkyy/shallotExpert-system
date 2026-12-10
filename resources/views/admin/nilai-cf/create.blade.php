@@ -7,7 +7,12 @@
     <div class="card admin-form-card" style="max-width: 820px;">
         <h2>Tambah / Atur Nilai CF per Gejala</h2>
 
-        <form method="POST" action="{{ route('admin.nilai-cf.store') }}">
+        <form method="POST" action="{{ route('admin.nilai-cf.store') }}"
+              data-confirm
+              data-confirm-type="success"
+              data-confirm-title="Simpan Nilai CF?"
+              data-confirm-message="Nilai MB dan MD yang Anda masukkan akan disimpan ke basis pengetahuan."
+              data-confirm-ok="Ya, Simpan">
             @csrf
 
             <div class="form-group">

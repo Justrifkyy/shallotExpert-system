@@ -41,7 +41,11 @@
                                     <x-icon name="pencil" :size="16" />
                                 </a>
                                 <form method="POST" action="{{ route('admin.penyakit.destroy', $p) }}"
-                                      onsubmit="return confirm('Yakin ingin menghapus penyakit \'{{ addslashes($p->nama) }}\'? Tindakan ini tidak dapat dibatalkan.')">
+                                      data-confirm
+                                      data-confirm-type="danger"
+                                      data-confirm-title="Hapus Data Penyakit?"
+                                      data-confirm-message="Yakin ingin menghapus penyakit {{ $p->kode }} ({{ $p->nama }})? Aturan dan nilai CF terkait akan ikut terhapus dan tindakan ini tidak dapat dibatalkan."
+                                      data-confirm-ok="Ya, Hapus">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="icon-btn danger" title="Hapus {{ $p->nama }}" aria-label="Hapus {{ $p->nama }}">

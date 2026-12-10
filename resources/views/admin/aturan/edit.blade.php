@@ -11,7 +11,12 @@
             {{ $aturan->rumus }}
         </div>
 
-        <form method="POST" action="{{ route('admin.aturan.update', $aturan) }}">
+        <form method="POST" action="{{ route('admin.aturan.update', $aturan) }}"
+              data-confirm
+              data-confirm-type="warning"
+              data-confirm-title="Simpan Perubahan Aturan {{ $aturan->kode }}?"
+              data-confirm-message="Perubahan kombinasi gejala, penyakit, bobot, atau status pada aturan {{ $aturan->kode }} akan langsung berlaku pada hasil diagnosis."
+              data-confirm-ok="Ya, Simpan Perubahan">
             @csrf
             @method('PUT')
 

@@ -7,7 +7,12 @@
     <div class="card admin-form-card" style="max-width: 820px;">
         <h2>Ubah Nilai CF untuk {{ $gejala->kode }} ({{ $gejala->nama }})</h2>
 
-        <form method="POST" action="{{ route('admin.nilai-cf.update', $gejala) }}">
+        <form method="POST" action="{{ route('admin.nilai-cf.update', $gejala) }}"
+              data-confirm
+              data-confirm-type="warning"
+              data-confirm-title="Simpan Perubahan Nilai CF {{ $gejala->kode }}?"
+              data-confirm-message="Perubahan nilai MB dan MD untuk gejala {{ $gejala->kode }} ({{ $gejala->nama }}) akan langsung diperbarui. Kolom MB yang dikosongkan akan menghapus relasi penyakit tersebut."
+              data-confirm-ok="Ya, Simpan Perubahan">
             @csrf
             @method('PUT')
 

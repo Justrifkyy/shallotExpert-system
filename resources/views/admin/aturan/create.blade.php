@@ -11,7 +11,12 @@
             IF ... THEN ...
         </div>
 
-        <form method="POST" action="{{ route('admin.aturan.store') }}">
+        <form method="POST" action="{{ route('admin.aturan.store') }}"
+              data-confirm
+              data-confirm-type="success"
+              data-confirm-title="Simpan Aturan Baru?"
+              data-confirm-message="Pastikan kombinasi gejala (IF), penyakit (THEN), dan bobot aturan sudah tepat sebelum disimpan."
+              data-confirm-ok="Ya, Simpan Aturan">
             @csrf
 
             <div class="form-group">

@@ -174,6 +174,9 @@
         </div>
     </form>
 
+    {{-- Toast Stack untuk Validasi Cepat di Halaman Konsultasi --}}
+    <div class="toast-stack" id="public-toast-stack" aria-live="polite"></div>
+
     {{-- Modal Lightbox Perbesar Foto Gejala --}}
     <div class="lightbox-overlay" id="foto-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
         <div class="lightbox-card">
@@ -343,7 +346,63 @@
                 });
             });
 
-            form.addEventListener('submit', function () {
+            const minSymptoms = {{ (int) ($minSymptoms ?? 2) }};
+            const toastStack = document.getElementById('public-toast-stack');
+
+            function showToast(title, message, type = 'warning') {
+                if (!toastStack) return;
+                const iconChar = type === 'error' ? '!' : (type === 'success' ? '✓' : '⚠');
+                const item = document.createElement('div');
+                item.className = 'toast-item toast-' + type;
+                item.setAttribute('role', 'alert');
+                item.innerHTML =
+                    '<div class="toast-icon" aria-hidden="true">' + iconChar + '</div>' +
+                    '<div class="toast-body"><strong>' + title + '</strong><span>' + message + '</span></div>' +
+                    '<button type="button" class="toast-close" aria-label="Tutup">&times;</button>' +
+                    '<div class="toast-bar"></div>';
+
+                const dismiss = () => {
+                    item.classList.add('is-hiding');
+                    setTimeout(() => item.remove(), 260);
+                };
+                item.querySelector('.toast-close').addEventListener('click', dismiss);
+                toastStack.appendChild(item);
+                setTimeout(dismiss, 4500);
+            }
+
+            form.addEventListener('submit', function (e) {
+                const checkedRows = rows.filter(r => {
+                    const chk = document.getElementById('chk-' + r.dataset.id);
+                    return chk && chk.checked;
+                });
+
+                if (checkedRows.length < minSymptoms) {
+                    e.preventDefault();
+                    showToast(
+                        'Gejala Belum Cukup',
+                        'Pilih minimal ' + minSymptoms + ' gejala yang sesuai dengan kondisi daun tanaman Anda.',
+                        'error'
+                    );
+                    return;
+                }
+
+                const missingRow = checkedRows.find(r => {
+                    const hidden = document.getElementById('cf-' + r.dataset.id);
+                    return !hidden || hidden.value === '' || hidden.value === '0.0';
+                });
+
+                if (missingRow) {
+                    e.preventDefault();
+                    setActiveRow(missingRow.dataset.id);
+                    missingRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    showToast(
+                        'Tingkat Keyakinan Belum Dipilih',
+                        'Tentukan tingkat keyakinan pada panel kanan untuk gejala ' + missingRow.dataset.kode + ' (' + missingRow.dataset.nama + ').',
+                        'warning'
+                    );
+                    return;
+                }
+
                 submitBtn.disabled = true;
                 submitBtn.textContent = 'Memproses...';
             });

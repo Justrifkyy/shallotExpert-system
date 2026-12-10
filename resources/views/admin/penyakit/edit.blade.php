@@ -7,7 +7,12 @@
     <div class="card admin-form-card">
         <h2>Ubah Data Penyakit ({{ $penyakit->kode }})</h2>
 
-        <form method="POST" action="{{ route('admin.penyakit.update', $penyakit) }}" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('admin.penyakit.update', $penyakit) }}" enctype="multipart/form-data"
+              data-confirm
+              data-confirm-type="warning"
+              data-confirm-title="Simpan Perubahan Penyakit?"
+              data-confirm-message="Perubahan pada data penyakit {{ $penyakit->kode }} ({{ $penyakit->nama }}) akan langsung tampil di halaman informasi dan hasil diagnosa petani."
+              data-confirm-ok="Ya, Simpan Perubahan">
             @csrf
             @method('PUT')
 
